@@ -25,7 +25,7 @@ body{
 }
 header{
  background:white;
- padding:15px 7%;
+ padding:15px 6%;
  display:flex;
  justify-content:space-between;
  align-items:center;
@@ -36,17 +36,9 @@ header{
  top:0;
  z-index:10;
 }
-.logo{
- font-size:20px;
- font-weight:bold;
- color:var(--green);
-}
-nav{display:flex;gap:16px;flex-wrap:wrap}
-nav a{
- color:#454b44;
- text-decoration:none;
- font-size:14px;
-}
+.logo{font-size:20px;font-weight:bold;color:var(--green)}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:#454b44;text-decoration:none;font-size:13px}
 nav a:hover{color:var(--green2)}
 .hero{
  background:var(--pale);
@@ -54,11 +46,7 @@ nav a:hover{color:var(--green2)}
  padding:75px 20px;
 }
 .hero small{color:var(--brown);font-weight:bold}
-.hero h1{
- font-size:35px;
- color:var(--green);
- margin:12px 0;
-}
+.hero h1{font-size:34px;color:var(--green);margin:12px 0}
 .hero p{max-width:700px;margin:auto}
 .btn{
  display:inline-block;
@@ -72,7 +60,7 @@ nav a:hover{color:var(--green2)}
  cursor:pointer;
 }
 .btn:hover{background:#34543e}
-section{padding:55px 7%}
+section{padding:50px 7%}
 .heading{
  color:var(--green);
  text-align:center;
@@ -85,24 +73,20 @@ section{padding:55px 7%}
  margin-bottom:28px;
  font-size:14px;
 }
-.intro{
- max-width:850px;
- margin:auto;
- text-align:center;
-}
+.intro{max-width:850px;margin:auto;text-align:center}
 .cards{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
  gap:18px;
 }
-.card{
+.card,.level{
  background:white;
  padding:22px;
  border:1px solid #e2e4dc;
  border-radius:7px;
 }
-.card h3{color:var(--green);margin-bottom:8px}
-.card p{font-size:14px}
+.card h3,.level h3{color:var(--green);margin-bottom:8px}
+.card p,.level p{font-size:14px}
 .tag{
  display:inline-block;
  background:var(--pale);
@@ -132,13 +116,6 @@ th,td{
 }
 th{background:#e7eee4;color:#385640}
 tr:nth-child(even){background:#f8f8f3}
-.level{
- background:white;
- border:1px solid #e0e1d9;
- border-radius:7px;
- padding:22px;
-}
-.level h3{color:var(--green)}
 .form-frame{
  width:100%;
  height:850px;
@@ -147,11 +124,14 @@ tr:nth-child(even){background:#f8f8f3}
  background:white;
  margin-top:15px;
 }
-.guide{
- max-width:800px;
- margin:auto;
+.sheet-frame{
+ width:100%;
+ height:600px;
+ border:1px solid #ddd;
+ border-radius:8px;
+ background:white;
+ margin-top:20px;
 }
-.guide li{margin:10px 0}
 footer{
  background:#e9eee7;
  padding:30px 15px;
@@ -164,6 +144,7 @@ footer{
  .hero h1{font-size:26px}
  section{padding:40px 5%}
  .form-frame{height:950px}
+ .sheet-frame{height:500px}
 }
 </style>
 </head>
@@ -178,7 +159,7 @@ footer{
   <a href="#tucngu">Tục ngữ</a>
   <a href="#kienthuc">Kiến thức 12</a>
   <a href="#baitap">Luyện tập</a>
-  <a href="#ketqua">Kết quả</a>
+  <a href="#bangdiem">Bảng kết quả</a>
  </nav>
 </header>
 
@@ -196,14 +177,13 @@ footer{
 </div>
 
 <section>
- <h2 class="heading">CHÀO MỪNG BẠN ĐẾN VỚI WEBSITE!</h2>
+ <h2 class="heading">GIỚI THIỆU</h2>
  <p class="intro">
  Thành ngữ và tục ngữ là một phần quan trọng trong kho
  tàng văn học dân gian Việt Nam. Chúng chứa đựng những
  kinh nghiệm sống, bài học đạo đức và trí tuệ của ông
- cha ta. Website được xây dựng nhằm giúp người học
- khám phá, tìm hiểu và luyện tập kiến thức thông qua
- những nội dung gần gũi và dễ hiểu.
+ cha ta. Website giúp người học khám phá, tìm hiểu và
+ luyện tập kiến thức thông qua những nội dung gần gũi.
  </p>
 </section>
 
@@ -213,7 +193,7 @@ footer{
  <p class="subheading">Khám phá những cách diễn đạt giàu hình ảnh</p>
 
  <div class="intro">
- <h3 style="color:var(--green)">1. Thành ngữ là gì?</h3>
+ <h3 style="color:var(--green)">Thành ngữ là gì?</h3>
  <p>
  Thành ngữ là những cụm từ cố định, có cấu tạo ổn định,
  biểu thị một ý nghĩa hoàn chỉnh và thường mang tính
@@ -222,46 +202,36 @@ footer{
  </div>
 
  <div class="cards" style="margin-top:25px">
-
   <div class="card">
    <span class="tag">Thành ngữ</span>
    <h3>Nước đổ lá khoai</h3>
-   <p>Chỉ sự khuyên bảo nhưng người nghe không tiếp thu,
-   không thay đổi.</p>
+   <p>Chỉ sự khuyên bảo nhưng người nghe không tiếp thu.</p>
   </div>
-
   <div class="card">
    <span class="tag">Thành ngữ</span>
    <h3>Đứng núi này trông núi nọ</h3>
-   <p>Chỉ người không hài lòng với những gì mình đang có,
-   luôn mong muốn thứ khác.</p>
+   <p>Chỉ người không hài lòng với những gì mình đang có.</p>
   </div>
-
   <div class="card">
    <span class="tag">Thành ngữ</span>
    <h3>Đầu voi đuôi chuột</h3>
-   <p>Chỉ công việc bắt đầu lớn lao nhưng kết thúc nhỏ bé,
-   không đạt kết quả như mong đợi.</p>
+   <p>Chỉ việc bắt đầu lớn lao nhưng kết thúc nhỏ bé.</p>
   </div>
-
   <div class="card">
    <span class="tag">Thành ngữ</span>
    <h3>Một nắng hai sương</h3>
-   <p>Chỉ sự vất vả, cần cù và chịu khó trong lao động.</p>
+   <p>Chỉ sự vất vả, cần cù trong lao động.</p>
   </div>
-
   <div class="card">
    <span class="tag">Thành ngữ</span>
    <h3>Chân lấm tay bùn</h3>
    <p>Chỉ người lao động vất vả, lam lũ.</p>
   </div>
-
   <div class="card">
    <span class="tag">Thành ngữ</span>
    <h3>Ba chìm bảy nổi</h3>
    <p>Chỉ cuộc sống gặp nhiều khó khăn, trắc trở.</p>
   </div>
-
  </div>
 </section>
 
@@ -271,7 +241,7 @@ footer{
  <p class="subheading">Những bài học quý giá từ trí tuệ dân gian</p>
 
  <div class="intro">
- <h3 style="color:var(--green)">1. Tục ngữ là gì?</h3>
+ <h3 style="color:var(--green)">Tục ngữ là gì?</h3>
  <p>
  Tục ngữ là những câu nói ngắn gọn, súc tích, thường có
  nhịp điệu, thể hiện kinh nghiệm của nhân dân về thiên
@@ -280,59 +250,45 @@ footer{
  </div>
 
  <div class="cards" style="margin-top:25px">
-
   <div class="card">
    <span class="tag">Tục ngữ</span>
    <h3>Ăn quả nhớ kẻ trồng cây</h3>
-   <p>Nhắc nhở con người phải biết ơn những người đã tạo
-   ra thành quả cho mình.</p>
+   <p>Nhắc nhở con người phải biết ơn những người đã tạo ra thành quả.</p>
   </div>
-
   <div class="card">
    <span class="tag">Tục ngữ</span>
    <h3>Có công mài sắt, có ngày nên kim</h3>
-   <p>Khuyên con người phải kiên trì, nhẫn nại và cố gắng
-   để đạt được thành công.</p>
+   <p>Khuyên con người kiên trì, nhẫn nại để đạt được thành công.</p>
   </div>
-
   <div class="card">
    <span class="tag">Tục ngữ</span>
    <h3>Gần mực thì đen, gần đèn thì sáng</h3>
-   <p>Môi trường sống và những người xung quanh có ảnh
-   hưởng đến tính cách mỗi người.</p>
+   <p>Môi trường sống có ảnh hưởng đến tính cách mỗi người.</p>
   </div>
-
   <div class="card">
    <span class="tag">Tục ngữ</span>
    <h3>Uống nước nhớ nguồn</h3>
-   <p>Khuyên con người biết ơn những người đi trước và
-   cội nguồn của mình.</p>
+   <p>Khuyên con người biết ơn những người đi trước.</p>
   </div>
-
   <div class="card">
    <span class="tag">Tục ngữ</span>
    <h3>Có chí thì nên</h3>
-   <p>Người có ý chí, quyết tâm và nỗ lực sẽ có thể vượt
-   qua khó khăn để đạt mục tiêu.</p>
+   <p>Đề cao ý chí, quyết tâm và sự nỗ lực.</p>
   </div>
-
   <div class="card">
    <span class="tag">Tục ngữ</span>
    <h3>Lá lành đùm lá rách</h3>
-   <p>Khuyên mọi người biết yêu thương, giúp đỡ và chia
-   sẻ với những người gặp khó khăn.</p>
+   <p>Khuyên mọi người biết yêu thương và giúp đỡ nhau.</p>
   </div>
-
   <div class="card">
    <span class="tag">Tục ngữ</span>
    <h3>Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao</h3>
    <p>Đề cao sức mạnh của tinh thần đoàn kết.</p>
   </div>
-
  </div>
 
  <div class="value">
- <b>2. Giá trị của tục ngữ</b>
+ <b>Giá trị của tục ngữ</b>
  <ul style="padding-left:20px">
   <li>Gìn giữ kinh nghiệm sống của ông cha.</li>
   <li>Giáo dục đạo đức và lối sống tốt đẹp.</li>
@@ -345,9 +301,7 @@ footer{
 <!-- KIẾN THỨC 12 -->
 <section id="kienthuc">
  <h2 class="heading">III. BẢNG KIẾN THỨC NGỮ VĂN 12</h2>
- <p class="subheading">
- Bảng ôn tập khái quát về các thể loại văn học
- </p>
+ <p class="subheading">Bảng ôn tập khái quát về các thể loại văn học</p>
 
  <table>
   <tr>
@@ -356,13 +310,13 @@ footer{
   </tr>
   <tr>
    <td><b>Tiểu thuyết</b></td>
-   <td>Tác phẩm tự sự có quy mô lớn, phản ánh cuộc sống
-   qua nhiều nhân vật, sự kiện và mối quan hệ phức tạp.</td>
+   <td>Tác phẩm tự sự có quy mô lớn, phản ánh cuộc sống qua
+   nhiều nhân vật, sự kiện và mối quan hệ phức tạp.</td>
   </tr>
   <tr>
    <td><b>Truyện ngắn</b></td>
-   <td>Tác phẩm tự sự có dung lượng tương đối nhỏ,
-   thường tập trung vào một tình huống hoặc sự kiện tiêu biểu.</td>
+   <td>Tác phẩm tự sự có dung lượng tương đối nhỏ, thường
+   tập trung vào một tình huống hoặc sự kiện tiêu biểu.</td>
   </tr>
   <tr>
    <td><b>Thơ</b></td>
@@ -376,33 +330,28 @@ footer{
   </tr>
   <tr>
    <td><b>Kí</b></td>
-   <td>Thể loại văn học thường ghi lại người thật, việc
-   thật, sự kiện có thật kết hợp cảm nhận của tác giả.</td>
+   <td>Thể loại văn học thường ghi lại người thật, việc thật,
+   sự kiện có thật kết hợp cảm nhận của tác giả.</td>
   </tr>
  </table>
 
  <div class="value">
- <b>Lưu ý:</b> Đây là bảng khái quát để ôn tập, không phải
- danh mục đầy đủ các bài học của chương trình Ngữ văn 12.
- Cần đối chiếu với các bài thực tế đã học trên lớp.
+ <b>Lưu ý:</b> Đây là bảng kiến thức khái quát để ôn tập,
+ cần đối chiếu với những bài học thực tế trên lớp.
  </div>
 </section>
 
 <!-- LUYỆN TẬP -->
 <section id="baitap">
  <h2 class="heading">IV. LUYỆN TẬP VÀ THỬ THÁCH</h2>
- <p class="subheading">
- Chinh phục kho tàng Thành ngữ - Tục ngữ Việt Nam
- </p>
+ <p class="subheading">Chinh phục kho tàng Thành ngữ - Tục ngữ Việt Nam</p>
 
  <div class="intro">
- Chào mừng bạn đến với khu vực luyện tập! Hãy lựa chọn
- cấp độ phù hợp để kiểm tra kiến thức và khám phá những
- điều thú vị về thành ngữ, tục ngữ Việt Nam.
+ Hãy lựa chọn cấp độ phù hợp để kiểm tra kiến thức và
+ khám phá những điều thú vị về thành ngữ, tục ngữ.
  </div>
 
  <div class="cards" style="margin-top:25px">
-
   <div class="level">
    <span class="tag">Cấp độ 1</span>
    <h3>KHỞI ĐỘNG</h3>
@@ -410,7 +359,6 @@ footer{
    <p><b>Nội dung:</b> Nhận biết và lựa chọn đáp án đúng.</p>
    <a class="btn" href="#level1">Bắt đầu</a>
   </div>
-
   <div class="level">
    <span class="tag">Cấp độ 2</span>
    <h3>THỬ THÁCH</h3>
@@ -418,79 +366,87 @@ footer{
    <p><b>Nội dung:</b> Điền từ còn thiếu và vận dụng kiến thức.</p>
    <a class="btn" href="#level2">Bắt đầu</a>
   </div>
-
   <div class="level">
    <span class="tag">Cấp độ 3</span>
    <h3>CHINH PHỤC</h3>
-   <p>Dành cho người muốn thử sức với tình huống thực tế.</p>
+   <p>Dành cho người muốn thử sức.</p>
    <p><b>Nội dung:</b> Phân tích và vận dụng.</p>
    <a class="btn" href="#level3">Bắt đầu</a>
   </div>
-
  </div>
 
- <!-- GOOGLE FORM 1 -->
  <div id="level1" style="margin-top:45px">
   <h3 style="color:var(--green)">CẤP ĐỘ 1: KHỞI ĐỘNG</h3>
   <p>Nhận biết những thành ngữ và tục ngữ quen thuộc.</p>
   <iframe class="form-frame"
-  src="https://docs.google.com/forms/d/e/1FAIpQLSfujfnpLgLe0q0WyBOa5cWRldghpQiJpu5Hf6ElrRkr4HfgUA/viewform?embedded=true"
-  loading="lazy">
-  </iframe>
+   src="https://docs.google.com/forms/d/e/1FAIpQLSfujfnpLgLe0q0WyBOa5cWRldghpQiJpu5Hf6ElrRkr4HfgUA/viewform?embedded=true"
+   loading="lazy"></iframe>
  </div>
 
- <!-- GOOGLE FORM 2 -->
  <div id="level2" style="margin-top:45px">
   <h3 style="color:var(--green)">CẤP ĐỘ 2: THỬ THÁCH</h3>
   <p>Hoàn thành câu tục ngữ và vận dụng kiến thức.</p>
   <iframe class="form-frame"
-  src="https://docs.google.com/forms/d/e/1FAIpQLSe4RfkwCT59JdRLim2X5hGv6GEExdq57Ws33A6Mh5iQQC5QIg/viewform?embedded=true"
-  loading="lazy">
-  </iframe>
+   src="https://docs.google.com/forms/d/e/1FAIpQLSe4RfkwCT59JdRLim2X5hGv6GEExdq57Ws33A6Mh5iQQC5QIg/viewform?embedded=true"
+   loading="lazy"></iframe>
  </div>
 
- <!-- GOOGLE FORM 3 -->
  <div id="level3" style="margin-top:45px">
   <h3 style="color:var(--green)">CẤP ĐỘ 3: CHINH PHỤC</h3>
   <p>Vận dụng kiến thức vào những tình huống trong đời sống.</p>
   <iframe class="form-frame"
-  src="https://docs.google.com/forms/d/e/1FAIpQLSdAT_ICApZDVsz1CbC_EqxksdahGMqaykha68NoU4RiYxveVg/viewform?embedded=true"
-  loading="lazy">
-  </iframe>
+   src="https://docs.google.com/forms/d/e/1FAIpQLSdAT_ICApZDVsz1CbC_EqxksdahGMqaykha68NoU4RiYxveVg/viewform?embedded=true"
+   loading="lazy"></iframe>
  </div>
 </section>
 
-<!-- KẾT QUẢ -->
-<section id="ketqua">
- <h2 class="heading">V. HƯỚNG DẪN XEM KẾT QUẢ</h2>
- <p class="subheading">Theo dõi kết quả sau khi hoàn thành bài tập</p>
+<!-- BẢNG GOOGLE SHEETS -->
+<section id="bangdiem">
+ <h2 class="heading">V. BẢNG KẾT QUẢ HỌC TẬP</h2>
+ <p class="subheading">
+ Theo dõi kết quả tham gia luyện tập của các thành viên
+ </p>
 
- <div class="guide">
+ <div class="card">
+  <h3>THỐNG KÊ KẾT QUẢ</h3>
+  <p>
+   Bảng điểm được liên kết với Google Sheets.
+   Dữ liệu hiển thị tùy theo quyền truy cập và cài đặt
+   xuất bản của bảng tính.
+  </p>
+ </div>
+
+ <iframe
+  class="sheet-frame"
+  src="https://docs.google.com/spreadsheets/d/1srPmzSaznK8Z71xNiZ9i8fetFKMmTf4eeT309lFhFPY/pubhtml?widget=true&amp;headers=false"
+  loading="lazy">
+ </iframe>
+
+ <div style="text-align:center;margin-top:20px">
+  <a class="btn"
+   href="https://docs.google.com/spreadsheets/d/1srPmzSaznK8Z71xNiZ9i8fetFKMmTf4eeT309lFhFPY/edit?usp=sharing"
+   target="_blank">
+   MỞ GOOGLE SHEETS
+  </a>
+ </div>
+</section>
+
+<!-- HƯỚNG DẪN -->
+<section>
+ <h2 class="heading">VI. HƯỚNG DẪN XEM KẾT QUẢ</h2>
+ <div class="cards">
   <div class="card">
-   <h3>1. Xem điểm bài làm</h3>
-   <p>Sau khi nộp bài, bạn có thể xem điểm trực tiếp
-   trên Google Forms nếu biểu mẫu được cài đặt cho phép.</p>
+   <h3>1. Hoàn thành bài tập</h3>
+   <p>Chọn cấp độ và gửi câu trả lời qua Google Forms.</p>
   </div>
-
-  <div class="card" style="margin-top:15px">
-   <h3>2. Lưu trữ kết quả</h3>
-   <p>Kết quả của người tham gia được lưu trữ thông qua
-   Google Forms. Người quản lý có thể xem câu trả lời
-   trong mục Phản hồi và bảng Google Sheets đã liên kết.</p>
+  <div class="card">
+   <h3>2. Xem điểm</h3>
+   <p>Xem điểm qua Google Forms nếu biểu mẫu cho phép.</p>
   </div>
-
-  <div class="card" style="margin-top:15px">
-   <h3>3. Ý nghĩa của việc luyện tập</h3>
-   <p>Qua các bài tập, người học có thể củng cố kiến thức,
-   hiểu rõ ý nghĩa và biết cách vận dụng thành ngữ,
-   tục ngữ trong cuộc sống.</p>
-  </div>
-
-  <div style="text-align:center;margin-top:20px">
-   <a class="btn" href="https://docs.google.com/forms/">
-    Truy cập Google Forms
-   </a>
-   <a class="btn" href="#home">Quay lại đầu trang</a>
+  <div class="card">
+   <h3>3. Theo dõi kết quả</h3>
+   <p>Người quản lý có thể xem dữ liệu trong Google Sheets
+   đã liên kết với biểu mẫu.</p>
   </div>
  </div>
 </section>
