@@ -113,6 +113,35 @@ tr:nth-child(even){background:#fbfcf9}
     font-size:14px;
 }
 .button:hover{background:var(--dark)}
+.button:disabled{
+    background:#9aa89d;
+    cursor:not-allowed;
+}
+.student-info{
+    background:var(--soft);
+    padding:15px 18px;
+    border-radius:9px;
+    margin-bottom:18px;
+    border:1px solid var(--line);
+}
+.student-info label{
+    display:block;
+    font-weight:bold;
+    color:var(--dark);
+    margin-bottom:6px;
+}
+.student-info input{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid #c5d1c7;
+    border-radius:6px;
+    font-size:15px;
+    background:white;
+}
+.student-info input:focus{
+    outline:none;
+    border-color:var(--green);
+}
 .level-card{
     border:1px solid var(--line);
     border-left:5px solid var(--green);
@@ -148,6 +177,15 @@ tr:nth-child(even){background:#fbfcf9}
     border-radius:8px;
 }
 .result h3{margin-top:0}
+.sync-status{
+    padding:10px 12px;
+    border-radius:6px;
+    margin:10px 0 14px;
+    font-size:14px;
+    font-weight:bold;
+    background:white;
+    border-left:4px solid var(--green);
+}
 .explanation{
     font-size:14px;
     margin:7px 0 14px;
@@ -348,9 +386,13 @@ footer{
 <section id="baitap">
     <h2>THỬ THÁCH KIẾN THỨC</h2>
     <p>
-        Hệ thống gồm ba cấp độ từ nhận biết đến vận dụng.
-        Mỗi cấp độ có 5 câu hỏi trắc nghiệm, mỗi câu đúng được 2 điểm.
+        Nhập thông tin người làm bài bên dưới để hệ thống lưu kết quả tự động về Google Sheets sau khi nộp bài.
     </p>
+
+    <div class="student-info">
+        <label for="studentName">Họ và tên người làm bài <span style="color:#c0392b">*</span></label>
+        <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn A - 12A4">
+    </div>
 
     <div class="level-card">
         <h3>CẤP ĐỘ 1 – KHỞI ĐỘNG</h3>
@@ -376,8 +418,9 @@ footer{
 
 <section id="quizArea" style="display:none">
     <h2 id="quizTitle">BÀI KIỂM TRA</h2>
+    <p id="playerDisplay" style="font-weight:bold;color:var(--green);"></p>
     <div id="quizQuestions"></div>
-    <button class="button" onclick="submitQuiz()">Nộp bài và xem kết quả</button>
+    <button id="submitBtn" class="button" onclick="submitQuiz()">Nộp bài và lưu kết quả</button>
     <div id="quizResult" class="result"></div>
 </section>
 
@@ -387,12 +430,7 @@ footer{
 
     <p>
         Sau khi hoàn thành bài tập, hệ thống sẽ hiển thị số câu đúng,
-        số câu sai và điểm số của từng cấp độ.
-    </p>
-
-    <p>
-        Bạn có thể xem bảng Google Sheets đã được sử dụng
-        để theo dõi kết quả tại liên kết dưới đây:
+        điểm số và tự động gửi dữ liệu về trang tính <b>KetQua</b> trên Google Sheets.
     </p>
 
     <div class="callout">
@@ -417,9 +455,12 @@ footer{
 </footer>
 
 <script>
+// DÁN LINK WEB APP GOOGLE APPS SCRIPT CỦA BẠN VÀO DẤU NGOẶC KÉP DƯỚI ĐÂY:
+const GOOGLE_SCRIPT_URL = "DAN_URL_WEB_APP_CUA_BAN_VAO_DAY";
+
 const quizzes = {
 level1: {
-    title: "CẤP ĐỘ 1 – KHỞI ĐỘNG",
+    title: "Cấp độ 1 – Khởi động",
     questions: [
         {
             q: "Điền từ còn thiếu vào câu ca dao: 'Bầu ơi thương lấy bí cùng / Tuy rằng khác giống nhưng chung một ...'",
@@ -454,7 +495,7 @@ level1: {
     ]
 },
 level2: {
-    title: "CẤP ĐỘ 2 – THỬ THÁCH",
+    title: "Cấp độ 2 – Thử thách",
     questions: [
         {
             q: "Câu tục ngữ 'Đói cho sạch, rách cho thơm' khuyên con người điều gì?",
@@ -489,7 +530,7 @@ level2: {
     ]
 },
 level3: {
-    title: "CẤP ĐỘ 3 – CHINH PHỤC",
+    title: "Cấp độ 3 – Chinh phục",
     questions: [
         {
             q: "Khi muốn khuyên bạn không nên nản lòng sau một lần thi trượt, câu tục ngữ nào phù hợp nhất?",
@@ -528,12 +569,23 @@ level3: {
 let currentQuiz = null;
 
 function showQuiz(level) {
+    const nameInput = document.getElementById("studentName");
+    const fullName = nameInput.value.trim();
+
+    if (!fullName) {
+        alert("Vui lòng nhập Họ và tên trước khi bắt đầu làm bài!");
+        nameInput.focus();
+        return;
+    }
+
     currentQuiz = level;
     const quiz = quizzes[level];
 
     document.getElementById("quizArea").style.display = "block";
-    document.getElementById("quizTitle").textContent = quiz.title;
+    document.getElementById("quizTitle").textContent = quiz.title.toUpperCase();
+    document.getElementById("playerDisplay").textContent = "Thí sinh: " + fullName;
     document.getElementById("quizResult").style.display = "none";
+    document.getElementById("submitBtn").disabled = false;
 
     let html = "";
 
@@ -554,10 +606,18 @@ function showQuiz(level) {
     document.getElementById("quizArea").scrollIntoView({behavior:"smooth"});
 }
 
-function submitQuiz() {
+async function submitQuiz() {
     if (!currentQuiz) return;
 
+    const fullName = document.getElementById("studentName").value.trim();
+    if (!fullName) {
+        alert("Vui lòng nhập Họ và tên!");
+        document.getElementById("studentName").focus();
+        return;
+    }
+
     const quiz = quizzes[currentQuiz];
+    const totalQuestions = quiz.questions.length;
     let score = 0;
     let correctCount = 0;
     let explanationHTML = "";
@@ -590,12 +650,12 @@ function submitQuiz() {
 
     const result = document.getElementById("quizResult");
     result.style.display = "block";
+    document.getElementById("submitBtn").disabled = true;
 
     result.innerHTML = `
-        <h3>KẾT QUẢ BÀI LÀM</h3>
-        <div class="score">${score}/10 điểm</div>
-        <p>Số câu đúng: <b>${correctCount}/5</b></p>
-        <p>Số câu chưa đúng: <b>${5 - correctCount}/5</b></p>
+        <h3>KẾT QUẢ BÀI LÀM CỦA ${fullName.toUpperCase()}</h3>
+        <div class="score">${score}/10 điểm (${correctCount}/${totalQuestions} câu)</div>
+        <div id="syncStatus" class="sync-status">Đang gửi kết quả lên Google Sheets...</div>
         <p>${score >= 8 ? "Rất tốt! Bạn đã nắm vững kiến thức." :
              score >= 6 ? "Khá tốt! Hãy tiếp tục ôn luyện." :
              "Bạn hãy xem lại phần kiến thức và thử sức lần nữa nhé."}</p>
@@ -608,6 +668,37 @@ function submitQuiz() {
     `;
 
     result.scrollIntoView({behavior:"smooth"});
+
+    // Gửi dữ liệu khớp với 6 cột trong tab KetQua của Google Sheets
+    const payload = {
+        fullName: fullName,
+        levelName: quiz.title,
+        correctCount: correctCount,
+        totalQuestions: totalQuestions,
+        scoreText: `${correctCount}/${totalQuestions}`
+    };
+
+    const syncStatusEl = document.getElementById("syncStatus");
+
+    if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("DAN_URL_WEB_APP")) {
+        syncStatusEl.style.borderLeftColor = "#e67e22";
+        syncStatusEl.textContent = "Chưa cấu hình link Apps Script nên kết quả chỉ hiển thị tại trang (chưa lưu vào Google Sheets).";
+        return;
+    }
+
+    try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+        });
+        syncStatusEl.style.borderLeftColor = "#2e7d32";
+        syncStatusEl.textContent = "Đã lưu kết quả thành công vào trang tính KetQua trên Google Sheets!";
+    } catch (err) {
+        syncStatusEl.style.borderLeftColor = "#c0392b";
+        syncStatusEl.textContent = "Lỗi kết nối khi gửi dữ liệu lên Google Sheets. Vui lòng thử lại.";
+    }
 }
 </script>
 
