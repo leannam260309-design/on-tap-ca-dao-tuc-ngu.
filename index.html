@@ -391,7 +391,7 @@ footer{
 
     <div class="student-info">
         <label for="studentName">Họ và tên người làm bài <span style="color:#c0392b">*</span></label>
-        <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn A - 12A4">
+        <input type="text" id="studentName" placeholder="Ví dụ: Lê An Nam - 12A4">
     </div>
 
     <div class="level-card">
@@ -455,8 +455,7 @@ footer{
 </footer>
 
 <script>
-// DÁN LINK WEB APP GOOGLE APPS SCRIPT CỦA BẠN VÀO DẤU NGOẶC KÉP DƯỚI ĐÂY:
-const GOOGLE_SCRIPT_URL = "DAN_URL_WEB_APP_CUA_BAN_VAO_DAY";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwHOCMQrxoKSs4acpo4pP8MkVt8-PpeHXenRNceQV6degxgWrUpLourBt2VnmoYgJrYzQ/exec";
 
 const quizzes = {
 level1: {
@@ -669,7 +668,6 @@ async function submitQuiz() {
 
     result.scrollIntoView({behavior:"smooth"});
 
-    // Gửi dữ liệu khớp với 6 cột trong tab KetQua của Google Sheets
     const payload = {
         fullName: fullName,
         levelName: quiz.title,
@@ -679,12 +677,6 @@ async function submitQuiz() {
     };
 
     const syncStatusEl = document.getElementById("syncStatus");
-
-    if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("DAN_URL_WEB_APP")) {
-        syncStatusEl.style.borderLeftColor = "#e67e22";
-        syncStatusEl.textContent = "Chưa cấu hình link Apps Script nên kết quả chỉ hiển thị tại trang (chưa lưu vào Google Sheets).";
-        return;
-    }
 
     try {
         await fetch(GOOGLE_SCRIPT_URL, {
