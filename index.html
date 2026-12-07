@@ -16,25 +16,31 @@
     --line:#e3e8df;
     --gold:#c6a66b;
 }
-*{box-sizing:border-box;scroll-behavior:smooth;overflow-wrap:break-word;word-wrap:break-word}
+*,*::before,*::after{
+    box-sizing:border-box;
+    min-width:0;
+}
+html{scroll-behavior:smooth}
 body{
     margin:0;
     background:var(--cream);
     color:var(--text);
-    font-family:"Segoe UI",Arial,Tahoma,sans-serif;
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:15px;
     line-height:1.7;
-    overflow-x:hidden;
+    overflow-x:clip;
 }
 header{
     background:var(--green);
     color:white;
     text-align:center;
-    padding:38px 18px;
+    padding:32px 16px;
     border-bottom:5px solid var(--gold);
 }
 header h1{
-    font-family:"Times New Roman",Georgia,serif;
-    font-size:clamp(24px,5vw,36px);
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:clamp(22px,4.5vw,34px);
+    font-weight:700;
     margin:0 0 8px;
 }
 header p{margin:0}
@@ -47,57 +53,66 @@ nav{
     justify-content:center;
     flex-wrap:wrap;
     gap:8px;
-    padding:12px;
+    padding:10px;
     border-bottom:1px solid var(--line);
 }
 nav a{
     text-decoration:none;
     color:var(--dark);
     background:var(--soft);
-    padding:8px 13px;
+    padding:7px 12px;
     border-radius:7px;
     font-size:14px;
     font-weight:bold;
 }
 nav a:hover{background:var(--green);color:white}
-main{width:min(92%,850px);margin:28px auto 40px}
+main{
+    width:min(94%,850px);
+    margin:24px auto 40px;
+}
 section{
     background:var(--paper);
     border:1px solid var(--line);
     border-radius:11px;
-    padding:22px;
+    padding:20px;
     margin-bottom:20px;
     box-shadow:0 3px 12px rgba(42,64,45,.045);
     scroll-margin-top:75px;
-    overflow-x:auto;
 }
 h2{
     color:var(--dark);
-    font-family:"Segoe UI",Arial,Tahoma,sans-serif;
-    font-size:22px;
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:21px;
     font-weight:700;
     margin-top:0;
     border-bottom:1px solid var(--line);
     padding-bottom:8px;
 }
-h3{color:var(--green);margin-bottom:5px}
-p{margin:9px 0 13px}
+h3{color:var(--green);margin:14px 0 6px}
+p,li,td,th,div,label,h4{
+    overflow-wrap:anywhere;
+    word-break:break-word;
+}
 .callout{
     background:#f7f5ed;
     border-left:4px solid var(--gold);
     padding:12px 15px;
-    margin:15px 0;
+    margin:14px 0;
     border-radius:0 7px 7px 0;
+}
+.table-wrap{
+    width:100%;
+    overflow-x:auto;
+    margin:12px 0;
 }
 table{
     width:100%;
     border-collapse:collapse;
-    margin:14px 0;
     background:white;
 }
 th,td{
     border:1px solid var(--line);
-    padding:10px;
+    padding:9px 10px;
     text-align:left;
     vertical-align:top;
 }
@@ -116,23 +131,15 @@ tr:nth-child(even){background:#fbfcf9}
     font-size:14px;
 }
 .button:hover{background:var(--dark)}
-.button:disabled{
-    background:#9aa89d;
-    cursor:not-allowed;
-}
+.button:disabled{background:#9aa89d;cursor:not-allowed}
 .student-info{
     background:var(--soft);
-    padding:15px 18px;
+    padding:15px 16px;
     border-radius:9px;
-    margin-bottom:18px;
+    margin-bottom:16px;
     border:1px solid var(--line);
 }
-.student-info label{
-    display:block;
-    font-weight:bold;
-    color:var(--dark);
-    margin-bottom:6px;
-}
+.student-info label{display:block;font-weight:bold;color:var(--dark);margin-bottom:6px}
 .student-info input{
     width:100%;
     padding:10px 12px;
@@ -141,24 +148,17 @@ tr:nth-child(even){background:#fbfcf9}
     font-size:15px;
     background:white;
 }
-.student-info input:focus{
-    outline:none;
-    border-color:var(--green);
-}
 .level-card{
     border:1px solid var(--line);
     border-left:5px solid var(--green);
     border-radius:9px;
-    padding:17px;
-    margin:15px 0;
+    padding:16px;
+    margin:14px 0;
     background:white;
 }
 .level-card p{margin-bottom:8px}
 .level-card small{color:#68736a}
-.quiz-question{
-    padding:15px 0;
-    border-bottom:1px solid var(--line);
-}
+.quiz-question{padding:14px 0;border-bottom:1px solid var(--line)}
 .quiz-question:last-child{border-bottom:0}
 .quiz-question h4{margin:0 0 10px;color:var(--dark)}
 .option{
@@ -179,7 +179,6 @@ tr:nth-child(even){background:#fbfcf9}
     background:var(--soft);
     border-radius:8px;
 }
-.result h3{margin-top:0}
 .sync-status{
     padding:10px 12px;
     border-radius:6px;
@@ -195,25 +194,14 @@ tr:nth-child(even){background:#fbfcf9}
     padding-left:10px;
     border-left:3px solid var(--gold);
 }
-.score{
-    font-size:24px;
-    color:var(--dark);
-    font-weight:bold;
-}
+.score{font-size:24px;color:var(--dark);font-weight:bold}
 .center{text-align:center}
 footer{
     background:#eef2eb;
     text-align:center;
-    padding:23px 12px;
+    padding:22px 12px;
     color:#68736a;
     font-size:13px;
-}
-@media(max-width:600px){
-    main{width:94%;margin:18px auto}
-    section{padding:15px}
-    nav{gap:5px}
-    nav a{font-size:12px;padding:7px 9px}
-    th,td{padding:7px;font-size:13px}
 }
 </style>
 </head>
@@ -235,7 +223,6 @@ footer{
 
 <main>
 
-<!-- TRANG CHỦ -->
 <section id="trangchu">
     <h2>CHÀO MỪNG BẠN ĐẾN VỚI WEBSITE!</h2>
 
@@ -263,37 +250,38 @@ footer{
     </ul>
 </section>
 
-<!-- BẢNG KIẾN THỨC -->
 <section>
     <h2>BẢNG KIẾN THỨC CƠ BẢN</h2>
 
-    <table>
-        <tr>
-            <th>Nội dung</th>
-            <th>Ca dao</th>
-            <th>Tục ngữ</th>
-        </tr>
-        <tr>
-            <td>Khái niệm</td>
-            <td>Lời thơ dân gian, thường thể hiện tình cảm, tâm tư của nhân dân.</td>
-            <td>Câu nói dân gian ngắn gọn, đúc kết kinh nghiệm và bài học.</td>
-        </tr>
-        <tr>
-            <td>Hình thức</td>
-            <td>Thường có vần, nhịp, sử dụng thể thơ dân gian.</td>
-            <td>Thường ngắn gọn, cô đọng, có tính khái quát.</td>
-        </tr>
-        <tr>
-            <td>Nội dung</td>
-            <td>Tình yêu quê hương, gia đình, tình cảm con người và cuộc sống.</td>
-            <td>Kinh nghiệm lao động, thiên nhiên, cách ứng xử và đạo lí.</td>
-        </tr>
-        <tr>
-            <td>Ví dụ</td>
-            <td>“Công cha như núi Thái Sơn...”</td>
-            <td>“Có công mài sắt, có ngày nên kim.”</td>
-        </tr>
-    </table>
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Nội dung</th>
+                <th>Ca dao</th>
+                <th>Tục ngữ</th>
+            </tr>
+            <tr>
+                <td>Khái niệm</td>
+                <td>Lời thơ dân gian, thường thể hiện tình cảm, tâm tư của nhân dân.</td>
+                <td>Câu nói dân gian ngắn gọn, đúc kết kinh nghiệm và bài học.</td>
+            </tr>
+            <tr>
+                <td>Hình thức</td>
+                <td>Thường có vần, nhịp, sử dụng thể thơ dân gian.</td>
+                <td>Thường ngắn gọn, cô đọng, có tính khái quát.</td>
+            </tr>
+            <tr>
+                <td>Nội dung</td>
+                <td>Tình yêu quê hương, gia đình, tình cảm con người và cuộc sống.</td>
+                <td>Kinh nghiệm lao động, thiên nhiên, cách ứng xử và đạo lí.</td>
+            </tr>
+            <tr>
+                <td>Ví dụ</td>
+                <td>“Công cha như núi Thái Sơn...”</td>
+                <td>“Có công mài sắt, có ngày nên kim.”</td>
+            </tr>
+        </table>
+    </div>
 
     <div class="callout">
         <b>Ghi nhớ:</b> Ca dao thường thiên về biểu hiện tình cảm bằng lời thơ;
@@ -301,7 +289,6 @@ footer{
     </div>
 </section>
 
-<!-- CA DAO -->
 <section id="ca dao">
     <h2>CA DAO VIỆT NAM</h2>
 
@@ -341,7 +328,6 @@ footer{
     </div>
 </section>
 
-<!-- TỤC NGỮ -->
 <section id="tucngu">
     <h2>TỤC NGỮ VIỆT NAM</h2>
 
@@ -385,7 +371,6 @@ footer{
     </div>
 </section>
 
-<!-- BÀI TẬP -->
 <section id="baitap">
     <h2>THỬ THÁCH KIẾN THỨC</h2>
     <p>
@@ -427,7 +412,6 @@ footer{
     <div id="quizResult" class="result"></div>
 </section>
 
-<!-- KẾT QUẢ -->
 <section id="ketqua">
     <h2>KẾT QUẢ HỌC TẬP</h2>
 
