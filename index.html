@@ -16,13 +16,14 @@
     --line:#e3e8df;
     --gold:#c6a66b;
 }
-*{box-sizing:border-box;scroll-behavior:smooth}
+*{box-sizing:border-box;scroll-behavior:smooth;overflow-wrap:break-word;word-wrap:break-word}
 body{
     margin:0;
     background:var(--cream);
     color:var(--text);
-    font-family:Arial,sans-serif;
+    font-family:"Segoe UI",Arial,Tahoma,sans-serif;
     line-height:1.7;
+    overflow-x:hidden;
 }
 header{
     background:var(--green);
@@ -32,8 +33,8 @@ header{
     border-bottom:5px solid var(--gold);
 }
 header h1{
-    font-family:Georgia,serif;
-    font-size:clamp(25px,5vw,36px);
+    font-family:"Times New Roman",Georgia,serif;
+    font-size:clamp(24px,5vw,36px);
     margin:0 0 8px;
 }
 header p{margin:0}
@@ -68,11 +69,13 @@ section{
     margin-bottom:20px;
     box-shadow:0 3px 12px rgba(42,64,45,.045);
     scroll-margin-top:75px;
+    overflow-x:auto;
 }
 h2{
     color:var(--dark);
-    font-family:Georgia,serif;
-    font-size:23px;
+    font-family:"Segoe UI",Arial,Tahoma,sans-serif;
+    font-size:22px;
+    font-weight:700;
     margin-top:0;
     border-bottom:1px solid var(--line);
     padding-bottom:8px;
@@ -234,7 +237,7 @@ footer{
 
 <!-- TRANG CHỦ -->
 <section id="trangchu">
-    <h2>CHÀO MỪNG BẠN ĐÉN VỚI WEBSITE!</h2>
+    <h2>CHÀO MỪNG BẠN ĐẾN VỚI WEBSITE!</h2>
 
     <p>
         Ca dao và tục ngữ là những bộ phận tiêu biểu của văn học dân gian Việt Nam.
