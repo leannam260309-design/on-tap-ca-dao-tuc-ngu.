@@ -4,221 +4,176 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kho tàng Thành ngữ - Tục ngữ Việt Nam</title>
+<title>Kho tàng Ca dao - Tục ngữ Việt Nam</title>
 
 <style>
-:root {
-    --green: #496b50;
-    --dark: #31533a;
-    --soft: #e9f0e6;
-    --cream: #faf9f4;
-    --paper: #fffefa;
-    --text: #303a32;
-    --line: #e3e8df;
-    --gold: #c6a66b;
+:root{
+    --green:#496b50;
+    --dark:#31533a;
+    --soft:#e9f0e6;
+    --cream:#faf9f4;
+    --paper:#fffefa;
+    --text:#303a32;
+    --line:#e3e8df;
+    --gold:#c6a66b;
 }
-
-* {
-    box-sizing: border-box;
-    scroll-behavior: smooth;
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{
+    margin:0;
+    background:var(--cream);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+    line-height:1.7;
 }
-
-body {
-    margin: 0;
-    background: var(--cream);
-    color: var(--text);
-    font-family: Arial, sans-serif;
-    line-height: 1.7;
+header{
+    background:var(--green);
+    color:white;
+    text-align:center;
+    padding:38px 18px;
+    border-bottom:5px solid var(--gold);
 }
-
-header {
-    background: var(--green);
-    color: white;
-    text-align: center;
-    padding: 38px 18px;
-    border-bottom: 5px solid var(--gold);
+header h1{
+    font-family:Georgia,serif;
+    font-size:clamp(25px,5vw,36px);
+    margin:0 0 8px;
 }
-
-header h1 {
-    font-family: Georgia, serif;
-    font-size: clamp(25px, 5vw, 36px);
-    margin: 0 0 8px;
+header p{margin:0}
+nav{
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:white;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:12px;
+    border-bottom:1px solid var(--line);
 }
-
-header p {
-    margin: 0;
+nav a{
+    text-decoration:none;
+    color:var(--dark);
+    background:var(--soft);
+    padding:8px 13px;
+    border-radius:7px;
+    font-size:14px;
+    font-weight:bold;
 }
-
-nav {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: white;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 12px;
-    border-bottom: 1px solid var(--line);
+nav a:hover{background:var(--green);color:white}
+main{width:min(92%,850px);margin:28px auto 40px}
+section{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:11px;
+    padding:22px;
+    margin-bottom:20px;
+    box-shadow:0 3px 12px rgba(42,64,45,.045);
+    scroll-margin-top:75px;
 }
-
-nav a {
-    text-decoration: none;
-    color: var(--dark);
-    background: var(--soft);
-    padding: 8px 13px;
-    border-radius: 7px;
-    font-size: 14px;
-    font-weight: bold;
+h2{
+    color:var(--dark);
+    font-family:Georgia,serif;
+    font-size:23px;
+    margin-top:0;
+    border-bottom:1px solid var(--line);
+    padding-bottom:8px;
 }
-
-nav a:hover {
-    background: var(--green);
-    color: white;
+h3{color:var(--green);margin-bottom:5px}
+p{margin:9px 0 13px}
+.callout{
+    background:#f7f5ed;
+    border-left:4px solid var(--gold);
+    padding:12px 15px;
+    margin:15px 0;
+    border-radius:0 7px 7px 0;
 }
-
-main {
-    width: min(92%, 850px);
-    margin: 28px auto 40px;
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:14px 0;
+    background:white;
 }
-
-section {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 11px;
-    padding: 22px;
-    margin-bottom: 20px;
-    box-shadow: 0 3px 12px rgba(42,64,45,.045);
-    scroll-margin-top: 75px;
+th,td{
+    border:1px solid var(--line);
+    padding:10px;
+    text-align:left;
+    vertical-align:top;
 }
-
-h2 {
-    color: var(--dark);
-    font-family: Georgia, serif;
-    font-size: 23px;
-    margin-top: 0;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 8px;
+th{background:var(--soft);color:var(--dark)}
+tr:nth-child(even){background:#fbfcf9}
+.button{
+    display:inline-block;
+    background:var(--green);
+    color:white;
+    border:0;
+    text-decoration:none;
+    padding:10px 17px;
+    border-radius:7px;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:14px;
 }
-
-h3 {
-    color: var(--green);
-    margin-bottom: 5px;
+.button:hover{background:var(--dark)}
+.level-card{
+    border:1px solid var(--line);
+    border-left:5px solid var(--green);
+    border-radius:9px;
+    padding:17px;
+    margin:15px 0;
+    background:white;
 }
-
-p {
-    margin: 9px 0 13px;
+.level-card p{margin-bottom:8px}
+.level-card small{color:#68736a}
+.quiz-question{
+    padding:15px 0;
+    border-bottom:1px solid var(--line);
 }
-
-li {
-    padding: 3px 0;
+.quiz-question:last-child{border-bottom:0}
+.quiz-question h4{margin:0 0 10px;color:var(--dark)}
+.option{
+    display:block;
+    padding:8px 10px;
+    margin:6px 0;
+    background:#f7f8f4;
+    border:1px solid var(--line);
+    border-radius:6px;
+    cursor:pointer;
 }
-
-.callout {
-    background: #f7f5ed;
-    border-left: 4px solid var(--gold);
-    padding: 12px 15px;
-    margin: 15px 0;
-    border-radius: 0 7px 7px 0;
+.option:hover{background:var(--soft)}
+.option input{margin-right:8px}
+.result{
+    display:none;
+    margin-top:18px;
+    padding:15px;
+    background:var(--soft);
+    border-radius:8px;
 }
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 14px 0;
-    background: white;
+.result h3{margin-top:0}
+.explanation{
+    font-size:14px;
+    margin:7px 0 14px;
+    padding-left:10px;
+    border-left:3px solid var(--gold);
 }
-
-th, td {
-    border: 1px solid var(--line);
-    padding: 10px;
-    text-align: left;
-    vertical-align: top;
+.score{
+    font-size:24px;
+    color:var(--dark);
+    font-weight:bold;
 }
-
-th {
-    background: var(--soft);
-    color: var(--dark);
+.center{text-align:center}
+footer{
+    background:#eef2eb;
+    text-align:center;
+    padding:23px 12px;
+    color:#68736a;
+    font-size:13px;
 }
-
-tr:nth-child(even) {
-    background: #fbfcf9;
-}
-
-.level {
-    border-left: 4px solid var(--green);
-    padding-left: 15px;
-    margin: 25px 0;
-}
-
-.level small {
-    color: #68736a;
-}
-
-.form-frame {
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    padding: 7px;
-    background: white;
-    margin-top: 12px;
-    overflow: hidden;
-}
-
-iframe {
-    width: 100%;
-    border: 0;
-    display: block;
-}
-
-.button {
-    display: inline-block;
-    background: var(--green);
-    color: white;
-    text-decoration: none;
-    padding: 10px 17px;
-    border-radius: 7px;
-    font-weight: bold;
-}
-
-.button:hover {
-    background: var(--dark);
-}
-
-.center {
-    text-align: center;
-}
-
-footer {
-    background: #eef2eb;
-    text-align: center;
-    padding: 23px 12px;
-    color: #68736a;
-    font-size: 13px;
-}
-
-@media(max-width:600px) {
-    main {
-        width: 94%;
-        margin: 18px auto;
-    }
-
-    section {
-        padding: 15px;
-    }
-
-    nav {
-        gap: 5px;
-    }
-
-    nav a {
-        font-size: 12px;
-        padding: 7px 9px;
-    }
-
-    th, td {
-        padding: 7px;
-        font-size: 13px;
-    }
+@media(max-width:600px){
+    main{width:94%;margin:18px auto}
+    section{padding:15px}
+    nav{gap:5px}
+    nav a{font-size:12px;padding:7px 9px}
+    th,td{padding:7px;font-size:13px}
 }
 </style>
 </head>
@@ -226,13 +181,13 @@ footer {
 <body>
 
 <header>
-    <h1>KHO TÀNG THÀNH NGỮ - TỤC NGỮ VIỆT NAM</h1>
-    <p>Khám phá trí tuệ và nét đẹp văn hóa dân gian Việt Nam</p>
+    <h1>KHO TÀNG CA DAO - TỤC NGỮ VIỆT NAM</h1>
+    <p>Khám phá trí tuệ, tâm hồn và nét đẹp văn hóa dân gian Việt Nam</p>
 </header>
 
 <nav>
     <a href="#trangchu">Trang chủ</a>
-    <a href="#thanhngu">Thành ngữ</a>
+    <a href="#ca dao">Ca dao</a>
     <a href="#tucngu">Tục ngữ</a>
     <a href="#baitap">Bài tập</a>
     <a href="#ketqua">Kết quả</a>
@@ -242,39 +197,29 @@ footer {
 
 <!-- TRANG CHỦ -->
 <section id="trangchu">
-    <h2>Chào mừng bạn đến với website!</h2>
+    <h2>CHÀO MỪNG BẠN ĐẾN VỚI WEBSITE!</h2>
 
     <p>
-        Thành ngữ và tục ngữ là một phần quan trọng trong
-        kho tàng văn học dân gian Việt Nam. Chúng chứa đựng
-        những kinh nghiệm sống, bài học đạo đức và trí tuệ
-        của ông cha ta.
+        Ca dao và tục ngữ là những bộ phận tiêu biểu của văn học dân gian Việt Nam.
+        Qua những câu thơ và lời nói ngắn gọn, ông cha ta đã gửi gắm tình cảm,
+        kinh nghiệm sống, bài học đạo đức và trí tuệ được tích lũy qua nhiều thế hệ.
     </p>
 
     <p>
-        Website được xây dựng nhằm giúp người học khám phá,
-        tìm hiểu và luyện tập kiến thức về thành ngữ, tục ngữ
-        thông qua các nội dung và bài tập.
+        Website giúp người học tìm hiểu đặc điểm, ý nghĩa của ca dao, tục ngữ
+        và luyện tập thông qua ba cấp độ kiến thức.
     </p>
 
     <div class="callout">
         Học tập – Khám phá – Gìn giữ giá trị văn hóa dân tộc.
     </div>
 
-    <h3>Khám phá nội dung</h3>
-    <ol>
-        <li>Tìm hiểu về thành ngữ Việt Nam.</li>
-        <li>Khám phá những câu tục ngữ quen thuộc.</li>
-        <li>Luyện tập qua ba cấp độ bài tập.</li>
-        <li>Xem hướng dẫn theo dõi kết quả.</li>
-    </ol>
-
-    <h3>Mục tiêu của website</h3>
+    <h3>Mục tiêu học tập</h3>
     <ul>
-        <li>Bảo tồn và phát huy giá trị văn hóa dân gian.</li>
-        <li>Giúp học sinh hiểu ý nghĩa thành ngữ, tục ngữ.</li>
-        <li>Tạo môi trường học tập và ôn luyện thú vị.</li>
-        <li>Khuyến khích sử dụng tiếng Việt đúng cách.</li>
+        <li>Nhận biết đặc điểm của ca dao và tục ngữ.</li>
+        <li>Hiểu nội dung, ý nghĩa của những câu nói dân gian.</li>
+        <li>Biết vận dụng kiến thức vào học tập và đời sống.</li>
+        <li>Trân trọng và giữ gìn văn hóa dân gian Việt Nam.</li>
     </ul>
 </section>
 
@@ -282,97 +227,77 @@ footer {
 <section>
     <h2>BẢNG KIẾN THỨC CƠ BẢN</h2>
 
-    <p>
-        Một số điểm khác nhau cơ bản giữa thành ngữ và tục ngữ:
-    </p>
-
     <table>
         <tr>
             <th>Nội dung</th>
-            <th>Thành ngữ</th>
+            <th>Ca dao</th>
             <th>Tục ngữ</th>
         </tr>
-
         <tr>
             <td>Khái niệm</td>
-            <td>Cụm từ cố định, biểu thị một ý nghĩa nhất định.</td>
-            <td>Câu nói ngắn gọn, đúc kết kinh nghiệm hoặc lời khuyên.</td>
+            <td>Lời thơ dân gian, thường thể hiện tình cảm, tâm tư của nhân dân.</td>
+            <td>Câu nói dân gian ngắn gọn, đúc kết kinh nghiệm và bài học.</td>
         </tr>
-
         <tr>
             <td>Hình thức</td>
-            <td>Thường là một cụm từ.</td>
-            <td>Thường là một câu hoàn chỉnh.</td>
+            <td>Thường có vần, nhịp, sử dụng thể thơ dân gian.</td>
+            <td>Thường ngắn gọn, cô đọng, có tính khái quát.</td>
         </tr>
-
         <tr>
-            <td>Chức năng</td>
-            <td>Làm cách diễn đạt sinh động, giàu hình ảnh.</td>
-            <td>Truyền đạt kinh nghiệm và bài học cuộc sống.</td>
+            <td>Nội dung</td>
+            <td>Tình yêu quê hương, gia đình, tình cảm con người và cuộc sống.</td>
+            <td>Kinh nghiệm lao động, thiên nhiên, cách ứng xử và đạo lí.</td>
         </tr>
-
         <tr>
             <td>Ví dụ</td>
-            <td>Đầu voi đuôi chuột; Một nắng hai sương.</td>
-            <td>Có chí thì nên; Có công mài sắt, có ngày nên kim.</td>
+            <td>“Công cha như núi Thái Sơn...”</td>
+            <td>“Có công mài sắt, có ngày nên kim.”</td>
         </tr>
     </table>
 
     <div class="callout">
-        Ghi nhớ: Thành ngữ thường là một cụm từ,
-        còn tục ngữ thường là một câu diễn đạt trọn vẹn
-        một nhận xét hoặc kinh nghiệm.
+        <b>Ghi nhớ:</b> Ca dao thường thiên về biểu hiện tình cảm bằng lời thơ;
+        tục ngữ thường đúc kết kinh nghiệm hoặc nêu lên một bài học.
     </div>
 </section>
 
-<!-- THÀNH NGỮ -->
-<section id="thanhngu">
-    <h2>THÀNH NGỮ VIỆT NAM</h2>
+<!-- CA DAO -->
+<section id="ca dao">
+    <h2>CA DAO VIỆT NAM</h2>
 
     <h3>1. Khái niệm</h3>
-
     <p>
-        Thành ngữ là những cụm từ cố định, có cấu tạo ổn định
-        và thường biểu thị một ý nghĩa hoàn chỉnh.
-        Thành ngữ thường có tính hình ảnh, giúp cách diễn đạt
-        trở nên sinh động và giàu sức gợi.
+        Ca dao là những bài thơ dân gian thường được lưu truyền bằng lời nói,
+        có thể kết hợp với âm nhạc khi diễn xướng. Ca dao thể hiện đời sống
+        tình cảm, tâm tư và những suy nghĩ của nhân dân.
     </p>
 
-    <h3>2. Một số thành ngữ tiêu biểu</h3>
-
-    <ol>
-        <li>
-            <b>Ăn quả nhớ kẻ trồng cây:</b>
-            Nhắc nhở con người phải biết ơn những người
-            đã tạo ra thành quả cho mình.
-        </li>
-
-        <li>
-            <b>Nước đổ lá khoai:</b>
-            Chỉ việc khuyên bảo nhưng người nghe không tiếp thu,
-            không thay đổi.
-        </li>
-
-        <li>
-            <b>Đứng núi này trông núi nọ:</b>
-            Chỉ thái độ không hài lòng với những gì mình đang có.
-        </li>
-
-        <li>
-            <b>Đầu voi đuôi chuột:</b>
-            Chỉ việc bắt đầu có vẻ lớn lao nhưng kết thúc
-            lại nhỏ bé, không tương xứng.
-        </li>
-
-        <li>
-            <b>Một nắng hai sương:</b>
-            Chỉ sự vất vả, chăm chỉ trong lao động.
-        </li>
-    </ol>
+    <h3>2. Một số câu ca dao tiêu biểu</h3>
 
     <div class="callout">
-        Khi sử dụng thành ngữ, cần chú ý đến ý nghĩa
-        và hoàn cảnh giao tiếp để diễn đạt phù hợp.
+        <b>Công cha như núi Thái Sơn</b><br>
+        Nghĩa mẹ như nước trong nguồn chảy ra.<br>
+        Một lòng thờ mẹ kính cha,<br>
+        Cho tròn chữ hiếu mới là đạo con.
+        <p><i>Ý nghĩa:</i> Ca ngợi công lao cha mẹ và nhắc nhở con cái phải hiếu thảo.</p>
+    </div>
+
+    <div class="callout">
+        <b>Nhiễu điều phủ lấy giá gương</b><br>
+        Người trong một nước phải thương nhau cùng.
+        <p><i>Ý nghĩa:</i> Khuyên con người biết đoàn kết, yêu thương và giúp đỡ đồng bào.</p>
+    </div>
+
+    <div class="callout">
+        <b>Trong đầm gì đẹp bằng sen</b><br>
+        Lá xanh bông trắng lại chen nhị vàng.
+        <p><i>Ý nghĩa:</i> Ca ngợi vẻ đẹp của hoa sen, gợi liên tưởng đến phẩm chất thanh cao.</p>
+    </div>
+
+    <div class="callout">
+        <b>Thân em như tấm lụa đào</b><br>
+        Phất phơ giữa chợ biết vào tay ai.
+        <p><i>Ý nghĩa:</i> Thể hiện thân phận bấp bênh và nỗi niềm của người phụ nữ trong xã hội xưa.</p>
     </div>
 </section>
 
@@ -381,139 +306,80 @@ footer {
     <h2>TỤC NGỮ VIỆT NAM</h2>
 
     <h3>1. Khái niệm</h3>
-
     <p>
-        Tục ngữ là những câu nói ngắn gọn, thường có nhịp điệu,
-        đúc kết kinh nghiệm của nhân dân về thiên nhiên,
-        lao động, đời sống và cách ứng xử.
+        Tục ngữ là những câu nói dân gian ngắn gọn, ổn định,
+        có nhịp điệu và thường đúc kết kinh nghiệm của nhân dân
+        về thiên nhiên, lao động, đời sống và cách ứng xử.
     </p>
 
     <h3>2. Một số câu tục ngữ tiêu biểu</h3>
 
-    <ol>
-        <li>
-            <b>Ăn quả nhớ kẻ trồng cây:</b>
-            Khuyên con người biết ơn những người đã giúp đỡ,
-            tạo dựng thành quả.
-        </li>
+    <div class="callout">
+        <b>Có công mài sắt, có ngày nên kim.</b>
+        <p><i>Ý nghĩa:</i> Khuyên con người kiên trì, nhẫn nại thì sẽ đạt được thành công.</p>
+    </div>
 
-        <li>
-            <b>Có công mài sắt, có ngày nên kim:</b>
-            Đề cao sự kiên trì và nỗ lực.
-        </li>
+    <div class="callout">
+        <b>Gần mực thì đen, gần đèn thì sáng.</b>
+        <p><i>Ý nghĩa:</i> Môi trường sống và những người xung quanh có ảnh hưởng đến mỗi người.</p>
+    </div>
 
-        <li>
-            <b>Gần mực thì đen, gần đèn thì sáng:</b>
-            Môi trường sống và những người xung quanh
-            có ảnh hưởng đến mỗi người.
-        </li>
+    <div class="callout">
+        <b>Uống nước nhớ nguồn.</b>
+        <p><i>Ý nghĩa:</i> Nhắc nhở con người phải biết ơn cội nguồn và những người đi trước.</p>
+    </div>
 
-        <li>
-            <b>Uống nước nhớ nguồn:</b>
-            Nhắc nhở con người nhớ ơn cội nguồn
-            và những người đi trước.
-        </li>
+    <div class="callout">
+        <b>Có chí thì nên.</b>
+        <p><i>Ý nghĩa:</i> Đề cao ý chí, nghị lực và quyết tâm trong cuộc sống.</p>
+    </div>
 
-        <li>
-            <b>Có chí thì nên:</b>
-            Khẳng định vai trò của ý chí và quyết tâm.
-        </li>
+    <div class="callout">
+        <b>Lá lành đùm lá rách.</b>
+        <p><i>Ý nghĩa:</i> Khuyên mọi người yêu thương, giúp đỡ nhau khi gặp khó khăn.</p>
+    </div>
 
-        <li>
-            <b>Lá lành đùm lá rách:</b>
-            Khuyên mọi người yêu thương, giúp đỡ nhau
-            khi gặp khó khăn.
-        </li>
-    </ol>
-
-    <h3>3. Giá trị của tục ngữ</h3>
-
-    <ul>
-        <li>Lưu giữ kinh nghiệm của nhân dân.</li>
-        <li>Giáo dục đạo đức và cách ứng xử.</li>
-        <li>Thể hiện trí tuệ và bản sắc văn hóa dân tộc.</li>
-        <li>Làm phong phú thêm tiếng Việt.</li>
-    </ul>
+    <div class="callout">
+        <b>Chuồn chuồn bay thấp thì mưa, bay cao thì nắng, bay vừa thì râm.</b>
+        <p><i>Ý nghĩa:</i> Thể hiện kinh nghiệm dân gian trong việc quan sát thiên nhiên để dự đoán thời tiết.</p>
+    </div>
 </section>
 
 <!-- BÀI TẬP -->
 <section id="baitap">
-    <h2>BÀI TẬP – THỬ THÁCH KIẾN THỨC</h2>
-
+    <h2>THỬ THÁCH KIẾN THỨC</h2>
     <p>
-        Hãy lựa chọn cấp độ phù hợp và hoàn thành bài tập
-        để củng cố kiến thức về thành ngữ, tục ngữ.
+        Hệ thống gồm ba cấp độ từ nhận biết đến vận dụng.
+        Mỗi cấp độ có 5 câu hỏi trắc nghiệm, mỗi câu đúng được 2 điểm.
     </p>
 
-    <!-- CẤP ĐỘ 1 -->
-    <div class="level">
+    <div class="level-card">
         <h3>CẤP ĐỘ 1 – KHỞI ĐỘNG</h3>
-        <small>Mức độ: Cơ bản</small>
-
-        <p>
-            Nhận biết các thành ngữ, tục ngữ quen thuộc
-            và lựa chọn đáp án phù hợp.
-        </p>
-
-        <div class="form-frame">
-            <iframe
-                src="https://docs.google.com/forms/d/e/1FAIpQLSfujfnpLgLe0q0WyBOa5cWRldghpQiJpu5Hf6ElrRkr4HfgUA/viewform?embedded=true"
-                height="2137"
-                title="Bài tập cấp độ 1">
-                Đang tải biểu mẫu…
-            </iframe>
-        </div>
+        <small>Nhận biết kiến thức cơ bản</small>
+        <p>Nhận diện ca dao, tục ngữ và đặc điểm của từng thể loại.</p>
+        <button class="button" onclick="showQuiz('level1')">Bắt đầu</button>
     </div>
 
-    <!-- CẤP ĐỘ 2 -->
-    <div class="level">
+    <div class="level-card">
         <h3>CẤP ĐỘ 2 – THỬ THÁCH</h3>
-        <small>Mức độ: Vận dụng kiến thức cơ bản</small>
-
-        <p>
-            Điền từ còn thiếu và giải thích ý nghĩa
-            của thành ngữ, tục ngữ.
-        </p>
-
-        <div class="form-frame">
-            <iframe
-                src="https://docs.google.com/forms/d/e/1FAIpQLSe4RfkwCT59JdRLim2X5hGv6GEExdq57Ws33A6Mh5iQQC5QIg/viewform?embedded=true"
-                height="2185"
-                title="Bài tập cấp độ 2">
-                Đang tải biểu mẫu…
-            </iframe>
-        </div>
+        <small>Thông hiểu nội dung</small>
+        <p>Giải thích ý nghĩa và xác định bài học được gửi gắm.</p>
+        <button class="button" onclick="showQuiz('level2')">Bắt đầu</button>
     </div>
 
-    <!-- CẤP ĐỘ 3 -->
-    <div class="level">
+    <div class="level-card">
         <h3>CẤP ĐỘ 3 – CHINH PHỤC</h3>
-        <small>Mức độ: Nâng cao</small>
-
-        <p>
-            Phân tích, vận dụng kiến thức và xử lý
-            các tình huống trong đời sống.
-        </p>
-
-        <div class="form-frame">
-            <iframe
-                src="https://docs.google.com/forms/d/e/1FAIpQLSdAT_ICApZDVsz1CbC_EqxksdahGMqaykha68NoU4RiYxveVg/viewform?embedded=true"
-                height="1320"
-                title="Bài tập cấp độ 3">
-                Đang tải biểu mẫu…
-            </iframe>
-        </div>
+        <small>Vận dụng kiến thức</small>
+        <p>Phân tích, liên hệ và vận dụng ca dao, tục ngữ vào đời sống.</p>
+        <button class="button" onclick="showQuiz('level3')">Bắt đầu</button>
     </div>
+</section>
 
-    <div class="callout">
-        <b>Hướng dẫn làm bài:</b>
-        <ol>
-            <li>Chọn cấp độ bài tập.</li>
-            <li>Điền thông tin theo yêu cầu.</li>
-            <li>Đọc kỹ câu hỏi và hoàn thành bài làm.</li>
-            <li>Nhấn Gửi để nộp bài và xem kết quả nếu biểu mẫu có bật tính năng chấm điểm.</li>
-        </ol>
-    </div>
+<section id="quizArea" style="display:none">
+    <h2 id="quizTitle">BÀI KIỂM TRA</h2>
+    <div id="quizQuestions"></div>
+    <button class="button" onclick="submitQuiz()">Nộp bài và xem kết quả</button>
+    <div id="quizResult" class="result"></div>
 </section>
 
 <!-- KẾT QUẢ -->
@@ -521,38 +387,22 @@ footer {
     <h2>KẾT QUẢ HỌC TẬP</h2>
 
     <p>
-        Sau khi gửi bài, người học có thể xem điểm trực tiếp
-        trên Google Forms nếu biểu mẫu đã bật chế độ hiển thị điểm.
+        Sau khi hoàn thành bài tập, hệ thống sẽ hiển thị số câu đúng,
+        số câu sai và điểm số của từng cấp độ.
     </p>
 
     <p>
-        Các câu trả lời được lưu trong Google Sheets
-        thông qua chức năng liên kết phản hồi của Google Forms.
+        Bạn có thể xem bảng Google Sheets đã được sử dụng
+        để theo dõi kết quả tại liên kết dưới đây:
     </p>
 
     <div class="callout">
-        <b>LIÊN KẾT BẢNG KẾT QUẢ GOOGLE SHEETS</b>
-        <p>
-            <a
-                href="https://docs.google.com/spreadsheets/d/1srPmzSaznK8Z71xNiZ9i8fetFKMmTf4eeT309lFhFPY/edit?usp=sharing"
-                target="_blank"
-                rel="noopener">
-                MỞ BẢNG THEO DÕI KẾT QUẢ
-            </a>
-        </p>
+        <b>BẢNG KẾT QUẢ GOOGLE SHEETS</b><br>
+        <a href="https://docs.google.com/spreadsheets/d/1srPmzSaznK8Z71xNiZ9i8fetFKMmTf4eeT309lFhFPY/edit?usp=sharing"
+           target="_blank" rel="noopener">
+           Mở bảng theo dõi kết quả
+        </a>
     </div>
-
-    <p>
-        Nếu bảng tính không hiển thị dữ liệu mới,
-        hãy kiểm tra phần Phản hồi của từng Google Form
-        xem biểu mẫu đã được liên kết với đúng Google Sheets chưa.
-    </p>
-
-    <p>
-        Việc luyện tập thường xuyên giúp người học ghi nhớ kiến thức,
-        hiểu sâu ý nghĩa và biết vận dụng thành ngữ, tục ngữ
-        trong giao tiếp.
-    </p>
 
     <p class="center">
         <a href="#baitap" class="button">Quay lại bài tập</a>
@@ -564,8 +414,203 @@ footer {
 <footer>
     HỌC TẬP · KHÁM PHÁ · GÌN GIỮ GIÁ TRỊ DÂN TỘC
     <br>
-    © 2026 – Kho tàng Thành ngữ và Tục ngữ Việt Nam
+    © 2026 – Kho tàng Ca dao và Tục ngữ Việt Nam
 </footer>
+
+<script>
+const quizzes = {
+level1: {
+    title: "CẤP ĐỘ 1 – KHỞI ĐỘNG",
+    questions: [
+        {
+            q: "Ca dao thường có đặc điểm nổi bật nào?",
+            a: ["Là những văn bản khoa học", "Là lời thơ dân gian giàu tình cảm", "Là những quy định pháp luật", "Là văn bản hành chính"],
+            correct: 1,
+            explain: "Ca dao thường là lời thơ dân gian, thể hiện tình cảm và tâm tư của nhân dân."
+        },
+        {
+            q: "Câu nào sau đây là tục ngữ?",
+            a: ["Công cha như núi Thái Sơn", "Thân em như tấm lụa đào", "Có công mài sắt, có ngày nên kim", "Trong đầm gì đẹp bằng sen"],
+            correct: 2,
+            explain: "Đây là tục ngữ vì đúc kết bài học về sự kiên trì."
+        },
+        {
+            q: "Câu nào sau đây là ca dao?",
+            a: ["Có chí thì nên", "Uống nước nhớ nguồn", "Lá lành đùm lá rách", "Nhiễu điều phủ lấy giá gương"],
+            correct: 3,
+            explain: "Nhiễu điều phủ lấy giá gương là câu ca dao khuyên con người đoàn kết, yêu thương nhau."
+        },
+        {
+            q: "Tục ngữ thường có nội dung nào?",
+            a: ["Đúc kết kinh nghiệm và bài học", "Chỉ kể chuyện thần thoại", "Chỉ miêu tả phong cảnh", "Chỉ thể hiện cảm xúc cá nhân"],
+            correct: 0,
+            explain: "Tục ngữ thường đúc kết kinh nghiệm về thiên nhiên, lao động và cách ứng xử."
+        },
+        {
+            q: "Câu 'Uống nước nhớ nguồn' thuộc thể loại nào?",
+            a: ["Truyện cổ tích", "Ca dao", "Tục ngữ", "Truyền thuyết"],
+            correct: 2,
+            explain: "Đây là tục ngữ, nêu bài học về lòng biết ơn."
+        }
+    ]
+},
+level2: {
+    title: "CẤP ĐỘ 2 – THỬ THÁCH",
+    questions: [
+        {
+            q: "Câu 'Có công mài sắt, có ngày nên kim' khuyên con người điều gì?",
+            a: ["Phải dựa dẫm vào người khác", "Cần kiên trì và nỗ lực", "Không nên thay đổi", "Chỉ cần may mắn"],
+            correct: 1,
+            explain: "Câu tục ngữ đề cao sự kiên trì, bền bỉ trong công việc."
+        },
+        {
+            q: "Ý nghĩa chính của câu ca dao 'Công cha như núi Thái Sơn, nghĩa mẹ như nước trong nguồn chảy ra' là gì?",
+            a: ["Ca ngợi thiên nhiên", "Nói về tình bạn", "Ca ngợi công lao cha mẹ", "Khuyên bảo vệ môi trường"],
+            correct: 2,
+            explain: "Câu ca dao ca ngợi công lao sinh thành, dưỡng dục của cha mẹ."
+        },
+        {
+            q: "Câu 'Gần mực thì đen, gần đèn thì sáng' đề cập đến vấn đề nào?",
+            a: ["Ảnh hưởng của môi trường sống", "Kinh nghiệm trồng trọt", "Tình cảm gia đình", "Thời tiết"],
+            correct: 0,
+            explain: "Câu tục ngữ nhấn mạnh ảnh hưởng của môi trường và những người xung quanh."
+        },
+        {
+            q: "Câu ca dao 'Nhiễu điều phủ lấy giá gương, người trong một nước phải thương nhau cùng' đề cao điều gì?",
+            a: ["Tính tiết kiệm", "Lòng dũng cảm", "Sự cạnh tranh", "Tinh thần đoàn kết, tương thân tương ái"],
+            correct: 3,
+            explain: "Câu ca dao khuyên người Việt Nam yêu thương và giúp đỡ đồng bào."
+        },
+        {
+            q: "Câu 'Chuồn chuồn bay thấp thì mưa, bay cao thì nắng, bay vừa thì râm' thuộc nhóm nội dung nào?",
+            a: ["Tình cảm gia đình", "Kinh nghiệm dự đoán thời tiết", "Đạo lí làm người", "Tình yêu quê hương"],
+            correct: 1,
+            explain: "Đây là kinh nghiệm dân gian về việc quan sát chuồn chuồn để dự đoán thời tiết."
+        }
+    ]
+},
+level3: {
+    title: "CẤP ĐỘ 3 – CHINH PHỤC",
+    questions: [
+        {
+            q: "Một bạn học sinh luôn cố gắng học tập dù gặp nhiều khó khăn. Câu tục ngữ nào phù hợp nhất để động viên bạn?",
+            a: ["Uống nước nhớ nguồn", "Lá lành đùm lá rách", "Có công mài sắt, có ngày nên kim", "Gần mực thì đen, gần đèn thì sáng"],
+            correct: 2,
+            explain: "Câu tục ngữ khẳng định sự kiên trì sẽ giúp con người đạt được mục tiêu."
+        },
+        {
+            q: "Khi nói về trách nhiệm biết ơn những người đã giúp đỡ mình, câu tục ngữ nào phù hợp nhất?",
+            a: ["Uống nước nhớ nguồn", "Có chí thì nên", "Thất bại là mẹ thành công", "Đi một ngày đàng học một sàng khôn"],
+            correct: 0,
+            explain: "Uống nước nhớ nguồn nhắc nhở mỗi người phải biết ơn cội nguồn và người đi trước."
+        },
+        {
+            q: "Điểm khác biệt cơ bản giữa ca dao và tục ngữ là gì?",
+            a: ["Ca dao chỉ có một câu, tục ngữ luôn có bốn câu", "Ca dao thường thiên về biểu hiện tình cảm, tục ngữ thường đúc kết kinh nghiệm", "Ca dao chỉ nói về thiên nhiên", "Tục ngữ chỉ nói về tình yêu"],
+            correct: 1,
+            explain: "Ca dao thường thể hiện tình cảm bằng lời thơ; tục ngữ thường đúc kết kinh nghiệm và bài học."
+        },
+        {
+            q: "Khi thấy một người gặp khó khăn, em chủ động giúp đỡ họ. Câu tục ngữ nào thể hiện cách ứng xử này?",
+            a: ["Đầu voi đuôi chuột", "Có chí thì nên", "Ăn quả nhớ kẻ trồng cây", "Lá lành đùm lá rách"],
+            correct: 3,
+            explain: "Lá lành đùm lá rách khuyên con người yêu thương và giúp đỡ người khó khăn."
+        },
+        {
+            q: "Nhận định nào sau đây đúng về giá trị của ca dao, tục ngữ?",
+            a: ["Chỉ có giá trị giải trí", "Không còn ý nghĩa trong cuộc sống hiện nay", "Lưu giữ kinh nghiệm, tình cảm và bài học của nhân dân", "Chỉ được sử dụng trong văn bản cổ"],
+            correct: 2,
+            explain: "Ca dao, tục ngữ lưu giữ những giá trị văn hóa, kinh nghiệm và bài học có ý nghĩa lâu dài."
+        }
+    ]
+}
+};
+
+let currentQuiz = null;
+
+function showQuiz(level) {
+    currentQuiz = level;
+    const quiz = quizzes[level];
+
+    document.getElementById("quizArea").style.display = "block";
+    document.getElementById("quizTitle").textContent = quiz.title;
+    document.getElementById("quizResult").style.display = "none";
+
+    let html = "";
+
+    quiz.questions.forEach((question, index) => {
+        html += `
+        <div class="quiz-question">
+            <h4>Câu ${index + 1}. ${question.q}</h4>
+            ${question.a.map((answer, i) => `
+                <label class="option">
+                    <input type="radio" name="question${index}" value="${i}">
+                    ${String.fromCharCode(65 + i)}. ${answer}
+                </label>
+            `).join("")}
+        </div>`;
+    });
+
+    document.getElementById("quizQuestions").innerHTML = html;
+    document.getElementById("quizArea").scrollIntoView({behavior:"smooth"});
+}
+
+function submitQuiz() {
+    if (!currentQuiz) return;
+
+    const quiz = quizzes[currentQuiz];
+    let score = 0;
+    let correctCount = 0;
+    let explanationHTML = "";
+
+    quiz.questions.forEach((question, index) => {
+        const selected = document.querySelector(
+            `input[name="question${index}"]:checked`
+        );
+
+        const answer = selected ? Number(selected.value) : -1;
+        const isCorrect = answer === question.correct;
+
+        if (isCorrect) {
+            score += 2;
+            correctCount++;
+        }
+
+        explanationHTML += `
+        <div class="explanation">
+            <b>Câu ${index + 1}:</b>
+            ${isCorrect ? "Chính xác" : "Chưa chính xác"}.
+            <br>
+            <b>Đáp án đúng:</b>
+            ${String.fromCharCode(65 + question.correct)}.
+            ${question.a[question.correct]}
+            <br>
+            <b>Giải thích:</b> ${question.explain}
+        </div>`;
+    });
+
+    const result = document.getElementById("quizResult");
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h3>KẾT QUẢ BÀI LÀM</h3>
+        <div class="score">${score}/10 điểm</div>
+        <p>Số câu đúng: <b>${correctCount}/5</b></p>
+        <p>Số câu chưa đúng: <b>${5 - correctCount}/5</b></p>
+        <p>${score >= 8 ? "Rất tốt! Bạn đã nắm vững kiến thức." :
+             score >= 6 ? "Khá tốt! Hãy tiếp tục ôn luyện." :
+             "Bạn hãy xem lại phần kiến thức và thử sức lần nữa nhé."}</p>
+        <hr>
+        <h3>ĐÁP ÁN VÀ GIẢI THÍCH</h3>
+        ${explanationHTML}
+        <button class="button" onclick="showQuiz('${currentQuiz}')">
+            Làm lại cấp độ này
+        </button>
+    `;
+
+    result.scrollIntoView({behavior:"smooth"});
+}
+</script>
 
 </body>
 </html>
