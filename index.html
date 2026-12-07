@@ -1,103 +1,413 @@
+
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
-    <meta charset="UTF-8">
-    <title>Kho tàng Thành ngữ - Tục ngữ Việt Nam</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kho tàng Thành ngữ - Tục ngữ Việt Nam</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f6ef;
+    color: #29372d;
+    line-height: 1.7;
+}
+
+header {
+    background: #285b3b;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+nav {
+    background: #e3eadc;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #cbd6c6;
+}
+
+nav button {
+    border: none;
+    background: transparent;
+    padding: 15px 19px;
+    cursor: pointer;
+    font-size: 15px;
+    color: #285b3b;
+    font-weight: bold;
+}
+
+nav button:hover,
+nav button.active {
+    background: #285b3b;
+    color: white;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 18px;
+}
+
+.page {
+    display: none;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px #0000000d;
+    min-height: 400px;
+}
+
+.page.active {
+    display: block;
+}
+
+h2 {
+    color: #285b3b;
+    border-bottom: 2px solid #dce7d8;
+    padding-bottom: 8px;
+}
+
+h3 {
+    color: #47734d;
+}
+
+.card {
+    background: #f3f7ef;
+    padding: 17px;
+    margin: 15px 0;
+    border-left: 4px solid #628b5d;
+    border-radius: 5px;
+}
+
+button.action {
+    background: #285b3b;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button.action:hover {
+    background: #477b52;
+}
+
+footer {
+    background: #285b3b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+iframe {
+    width: 100%;
+    border: none;
+    min-height: 700px;
+}
+
+@media(max-width:600px) {
+    header h1 {font-size: 23px;}
+    nav button {padding: 11px 9px; font-size: 13px;}
+    .page {padding: 18px;}
+}
+</style>
 </head>
 
-<body bgcolor="#EAF5E9" text="#263238">
+<body>
 
-    <h1 align="center">
-    <font color="#1B5E20">
-        KHO TÀNG THÀNH NGỮ - TỤC NGỮ VIỆT NAM
-    </font>
-    </h1>
+<header>
+    <h1>KHO TÀNG THÀNH NGỮ - TỤC NGỮ VIỆT NAM</h1>
+    <p>Khám phá trí tuệ và nét đẹp văn hóa dân gian</p>
+</header>
 
-    <h3 align="center">
-    <font color="#388E3C">
-        Khám phá trí tuệ và nét đẹp văn hóa dân gian Việt Nam
-    </font>
-</h3>
+<nav>
+    <button class="active" onclick="showPage('home',this)">Trang chủ</button>
+    <button onclick="showPage('thanhngu',this)">Thành ngữ</button>
+    <button onclick="showPage('tucngu',this)">Tục ngữ</button>
+    <button onclick="showPage('baitap',this)">Bài tập</button>
+    <button onclick="showPage('ketqua',this)">Kết quả</button>
+</nav>
 
-    <hr>
+<div class="container">
 
-    <h2>
-    <font color="#1B5E20">
-        CHÀO MỪNG BẠN ĐẾN VỚI WEBSITE!
-    </font>
-</h2>
+<!-- TRANG CHỦ -->
+<section id="home" class="page active">
 
-    <p>
-        Thành ngữ và tục ngữ là một phần quan trọng
-        trong kho tàng văn học dân gian Việt Nam.
-        Chúng chứa đựng những kinh nghiệm sống,
-        bài học đạo đức và trí tuệ của ông cha ta.
-    </p>
+<h2>CHÀO MỪNG BẠN ĐẾN VỚI WEBSITE!</h2>
 
-    <p>
-        Website được xây dựng nhằm giúp người học
-        khám phá, tìm hiểu và luyện tập kiến thức
-        về thành ngữ, tục ngữ thông qua các bài tập.
-    </p>
+<p>
+Thành ngữ và tục ngữ là một phần quan trọng
+trong kho tàng văn học dân gian Việt Nam.
+Chúng chứa đựng những kinh nghiệm sống,
+bài học đạo đức và trí tuệ của ông cha ta.
+</p>
 
-    <hr>
+<div class="card">
+<h3>MỤC TIÊU CỦA WEBSITE</h3>
+<ul>
+<li>Bảo tồn giá trị văn hóa dân gian.</li>
+<li>Giúp học sinh hiểu ý nghĩa thành ngữ, tục ngữ.</li>
+<li>Tạo môi trường học tập và ôn luyện thú vị.</li>
+<li>Khuyến khích sử dụng tiếng Việt đúng cách.</li>
+</ul>
+</div>
 
-    <h2>
-    <font color="#388E3C">
-        KHÁM PHÁ WEBSITE
-    </font>
-</h2>
+<h2>KHÁM PHÁ WEBSITE</h2>
 
-    <ol>
-        <li>
-            <a href="thanhngu.html">
-                Tìm hiểu về thành ngữ
-            </a>
-        </li>
+<div class="card">
+<h3>01. Thành ngữ</h3>
+<p>Tìm hiểu khái niệm và những thành ngữ phổ biến.</p>
+<button class="action" onclick="showPage('thanhngu')">Khám phá</button>
+</div>
 
-        <li>
-            <a href="tucngu.html">
-                Tìm hiểu về tục ngữ
-            </a>
-        </li>
+<div class="card">
+<h3>02. Tục ngữ</h3>
+<p>Khám phá kinh nghiệm và bài học dân gian.</p>
+<button class="action" onclick="showPage('tucngu')">Khám phá</button>
+</div>
 
-        <li>
-            <a href="baitap.html">
-                Làm bài tập trắc nghiệm
-            </a>
-        </li>
+<div class="card">
+<h3>03. Luyện tập</h3>
+<p>Kiểm tra kiến thức qua các bài tập.</p>
+<button class="action" onclick="showPage('baitap')">Bắt đầu</button>
+</div>
 
-        <li>
-            <a href="ketqua.html">
-                Hướng dẫn xem kết quả
-            </a>
-        </li>
-    </ol>
+</section>
 
-    <hr>
+<!-- THÀNH NGỮ -->
+<section id="thanhngu" class="page">
 
-<h2>
-    <font color="#1B5E20">
-        MỤC TIÊU CỦA CHÚNG TÔI
-    </font>
-</h2>
-    <ul>
-        <li>Bảo tồn giá trị văn hóa dân gian.</li>
-        <li>Giúp học sinh hiểu ý nghĩa thành ngữ, tục ngữ.</li>
-        <li>Tạo môi trường học tập và ôn luyện thú vị.</li>
-        <li>Khuyến khích sử dụng tiếng Việt đúng cách.</li>
-    </ul>
+<h2>THÀNH NGỮ VIỆT NAM</h2>
 
-    <hr>
+<h3>1. Thành ngữ là gì?</h3>
 
-    <p align="center">
-        HỌC TẬP - KHÁM PHÁ - GÌN GIỮ GIÁ TRỊ DÂN TỘC
-    </p>
+<p>
+Thành ngữ là những cụm từ cố định, có cấu tạo ổn định,
+biểu thị một ý nghĩa hoàn chỉnh và thường mang tính
+hình tượng, biểu cảm.
+</p>
 
-    <p align="center">
-        © 2026 - Kho tàng Thành ngữ và Tục ngữ Việt Nam
-    </p>
+<h3>2. Một số thành ngữ phổ biến</h3>
+
+<div class="card">
+<b>Nước đổ lá khoai</b>
+<p>Ý nghĩa: Chỉ sự khuyên bảo nhưng người nghe không tiếp thu.</p>
+</div>
+
+<div class="card">
+<b>Đứng núi này trông núi nọ</b>
+<p>Ý nghĩa: Chỉ người không hài lòng với những gì mình đang có.</p>
+</div>
+
+<div class="card">
+<b>Đầu voi đuôi chuột</b>
+<p>Ý nghĩa: Chỉ công việc bắt đầu lớn lao nhưng kết thúc không tương xứng.</p>
+</div>
+
+<div class="card">
+<b>Một nắng hai sương</b>
+<p>Ý nghĩa: Chỉ sự vất vả, cần cù và chịu khó trong lao động.</p>
+</div>
+
+<div class="card">
+<b>Chân lấm tay bùn</b>
+<p>Ý nghĩa: Chỉ sự lao động vất vả, thường gắn với công việc đồng áng.</p>
+</div>
+
+<button class="action" onclick="showPage('baitap')">Luyện tập ngay</button>
+
+</section>
+
+<!-- TỤC NGỮ -->
+<section id="tucngu" class="page">
+
+<h2>TỤC NGỮ VIỆT NAM</h2>
+
+<h3>1. Tục ngữ là gì?</h3>
+
+<p>
+Tục ngữ là những câu nói ngắn gọn, súc tích,
+thường có nhịp điệu, thể hiện kinh nghiệm
+của nhân dân về thiên nhiên, lao động sản xuất,
+đời sống và cách ứng xử của con người.
+</p>
+
+<h3>2. Một số câu tục ngữ phổ biến</h3>
+
+<div class="card">
+<b>Có công mài sắt, có ngày nên kim</b>
+<p>Ý nghĩa: Khuyên con người phải kiên trì, nhẫn nại để đạt thành công.</p>
+</div>
+
+<div class="card">
+<b>Gần mực thì đen, gần đèn thì sáng</b>
+<p>Ý nghĩa: Môi trường sống và những người xung quanh có ảnh hưởng đến mỗi người.</p>
+</div>
+
+<div class="card">
+<b>Uống nước nhớ nguồn</b>
+<p>Ý nghĩa: Nhắc nhở con người phải biết ơn những người đi trước.</p>
+</div>
+
+<div class="card">
+<b>Có chí thì nên</b>
+<p>Ý nghĩa: Người có ý chí và quyết tâm sẽ vượt qua khó khăn.</p>
+</div>
+
+<div class="card">
+<b>Lá lành đùm lá rách</b>
+<p>Ý nghĩa: Khuyên mọi người biết yêu thương và giúp đỡ nhau.</p>
+</div>
+
+<div class="card">
+<b>Đi một ngày đàng, học một sàng khôn</b>
+<p>Ý nghĩa: Khuyên con người tích cực trải nghiệm để mở rộng hiểu biết.</p>
+</div>
+
+<h3>3. Giá trị của tục ngữ</h3>
+
+<ul>
+<li>Gìn giữ kinh nghiệm sống của ông cha.</li>
+<li>Giáo dục đạo đức và lối sống tốt đẹp.</li>
+<li>Thể hiện trí tuệ và văn hóa dân gian.</li>
+<li>Góp phần làm phong phú tiếng Việt.</li>
+</ul>
+
+<button class="action" onclick="showPage('baitap')">Thử sức ngay</button>
+
+</section>
+
+<!-- BÀI TẬP -->
+<section id="baitap" class="page">
+
+<h2>LUYỆN TẬP THÀNH NGỮ - TỤC NGỮ</h2>
+
+<p>
+Chào mừng bạn đến với khu vực luyện tập!
+Hãy chọn cấp độ phù hợp để kiểm tra kiến thức.
+</p>
+
+<div class="card">
+<h3>CẤP ĐỘ 1: KHỞI ĐỘNG</h3>
+<p>Dành cho người mới bắt đầu.</p>
+
+<iframe
+src="https://docs.google.com/forms/d/e/1FAIpQLSfujfnpLgLe0q0WyBOa5cWRldghpQiJpu5Hf6ElrRkr4HfgUA/viewform?embedded=true">
+</iframe>
+</div>
+
+<div class="card">
+<h3>CẤP ĐỘ 2: THỬ THÁCH</h3>
+<p>Vận dụng kiến thức để trả lời câu hỏi.</p>
+
+<iframe
+src="https://docs.google.com/forms/d/e/1FAIpQLSe4RfkwCT59JdRLim2X5hGv6GEExdq57Ws33A6Mh5iQQC5QIg/viewform?embedded=true">
+</iframe>
+</div>
+
+<div class="card">
+<h3>CẤP ĐỘ 3: CHINH PHỤC</h3>
+<p>Thử thách khả năng tư duy và vận dụng.</p>
+
+<iframe
+src="https://docs.google.com/forms/d/e/1FAIpQLSdAT_ICApZDVsz1CbC_EqxksdahGMqaykha68NoU4RiYxveVg/viewform?embedded=true">
+</iframe>
+</div>
+
+</section>
+
+<!-- KẾT QUẢ -->
+<section id="ketqua" class="page">
+
+<h2>KẾT QUẢ LUYỆN TẬP</h2>
+
+<p>
+Chúc mừng bạn đã hoàn thành bài tập về thành ngữ
+và tục ngữ Việt Nam!
+</p>
+
+<div class="card">
+<h3>1. Xem điểm bài làm</h3>
+<p>
+Sau khi nộp bài, bạn có thể xem điểm trực tiếp
+trên Google Forms nếu biểu mẫu được cài đặt cho phép.
+</p>
+</div>
+
+<div class="card">
+<h3>2. Lưu trữ kết quả</h3>
+<p>
+Kết quả của người tham gia có thể được lưu trữ
+trong Google Sheets thông qua Google Forms.
+</p>
+</div>
+
+<div class="card">
+<h3>3. Ý nghĩa của việc luyện tập</h3>
+<p>
+Qua các bài tập, người học có thể củng cố kiến thức,
+hiểu rõ ý nghĩa và biết cách vận dụng thành ngữ,
+tục ngữ trong cuộc sống.
+</p>
+</div>
+
+<button class="action" onclick="showPage('baitap')">Làm bài tập lại</button>
+
+</section>
+
+</div>
+
+<footer>
+<p>KHO TÀNG THÀNH NGỮ - TỤC NGỮ VIỆT NAM</p>
+<p>Học tập - Khám phá - Gìn giữ giá trị dân tộc</p>
+<p>© 2026</p>
+</footer>
+
+<script>
+function showPage(id, button) {
+
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('nav button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    if (button) {
+        button.classList.add('active');
+    } else {
+        document.querySelectorAll('nav button').forEach(btn => {
+            if (btn.getAttribute('onclick').includes("'" + id + "'")) {
+                btn.classList.add('active');
+            }
+        });
+    }
+
+    window.scrollTo(0, 0);
+}
+</script>
 
 </body>
 </html>
