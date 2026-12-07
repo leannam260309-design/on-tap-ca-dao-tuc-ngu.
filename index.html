@@ -5,275 +5,767 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kho tàng Thành ngữ - Tục ngữ Việt Nam</title>
+
 <style>
-:root{
-  --green:#526b50;--light:#edf1e7;
-  --cream:#faf8f0;--brown:#80674d;--ink:#292b25;
+:root {
+    --green: #58745b;
+    --green-dark: #354e3a;
+    --green-light: #e8efe5;
+    --cream: #f8f6ee;
+    --brown: #806b50;
+    --text: #292d28;
+    --white: #ffffff;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
-header{background:var(--green);color:white;padding:35px 18px;text-align:center}
-header h1{margin:0;font-family:Georgia,serif;font-size:clamp(25px,5vw,40px)}
-nav{position:sticky;top:0;z-index:10;background:white;display:flex;justify-content:center;flex-wrap:wrap;gap:5px;padding:10px;box-shadow:0 2px 8px #0001}
-nav a{color:var(--green);text-decoration:none;padding:8px 12px;border-radius:6px;font-weight:bold;font-size:14px}
-nav a:hover{background:var(--light)}
-.container{max-width:1050px;margin:auto;padding:25px 18px}
-section{scroll-margin-top:75px;margin-bottom:38px}
-h2{color:var(--green);font-family:Georgia,serif;border-bottom:2px solid #d8dfd1;padding-bottom:9px}
-h3{color:var(--brown)}
-.hero{background:#e9eee2;border-radius:14px;padding:35px 25px;text-align:center}
-.hero h2{border:0;font-size:30px}
-.btn{display:inline-block;background:var(--green);color:white;border:0;border-radius:7px;padding:11px 18px;cursor:pointer;font-size:15px;font-weight:bold}
-.btn:hover{background:#3e563d}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:white;padding:18px;border:1px solid #e5e3d9;border-radius:10px;box-shadow:0 3px 10px #00000008}
-.card h3{margin-top:0}
-table{width:100%;border-collapse:collapse;background:white}
-th,td{border:1px solid #d9ded3;padding:11px;text-align:left}
-th{background:#e9eee2;color:#344a32}
-.table-wrap{overflow-x:auto;border-radius:8px}
-.quiz-box{background:white;padding:22px;border-radius:12px;border:1px solid #e2e3d9;margin-top:15px}
-.levels{display:flex;flex-wrap:wrap;gap:10px}
-.level-btn{border:1px solid var(--green);color:var(--green);background:white;padding:10px 15px;border-radius:7px;cursor:pointer;font-weight:bold}
-.level-btn.active,.level-btn:hover{background:var(--green);color:white}
-.question{padding:15px 0;border-bottom:1px solid #eee}
-.question p{font-weight:bold;margin:0 0 10px}
-.answer{display:block;padding:7px 10px;margin:5px 0;border-radius:6px;cursor:pointer}
-.answer:hover{background:#f1f3ec}
-.answer input{margin-right:8px}
-input[type=text]{width:100%;max-width:420px;padding:12px;border:1px solid #bbb;border-radius:7px;font-size:15px}
-#result{display:none;margin-top:18px;padding:18px;background:#edf4e9;border-left:4px solid var(--green);border-radius:8px}
-#status{font-size:14px;margin-top:12px}
-footer{background:#394d38;color:white;text-align:center;padding:22px}
-.small{font-size:14px;color:#666}
-@media(max-width:600px){nav a{font-size:12px;padding:7px}.container{padding:18px 13px}th,td{font-size:13px;padding:8px}}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+header {
+    background: var(--green-dark);
+    color: white;
+    padding: 17px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: .5px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    background: #718b70;
+}
+
+.hero {
+    padding: 75px 20px;
+    text-align: center;
+    background: linear-gradient(120deg, #e5eddf, #f8f4e8);
+}
+
+.hero small {
+    color: var(--brown);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    color: var(--green-dark);
+    font-size: clamp(27px, 5vw, 43px);
+    margin: 12px 0;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #555;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 11px 23px;
+    border: none;
+    border-radius: 7px;
+    background: var(--green);
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: var(--green-dark);
+}
+
+section {
+    padding: 55px 7%;
+    scroll-margin-top: 20px;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--green-dark);
+    margin-bottom: 12px;
+    font-size: 28px;
+}
+
+.section-desc {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 23px;
+    border-radius: 10px;
+    border: 1px solid #e6e4d9;
+    box-shadow: 0 3px 12px #00000009;
+}
+
+.card h3 {
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #555;
+}
+
+.tag {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green-dark);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.search-box {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 25px;
+    padding: 12px 15px;
+    border: 1px solid #c9d2c4;
+    border-radius: 7px;
+    font-size: 15px;
+    outline-color: var(--green);
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tab-btn {
+    padding: 9px 17px;
+    border: 1px solid var(--green);
+    color: var(--green-dark);
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+    background: var(--green);
+    color: white;
+}
+
+.item-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+}
+
+.item {
+    background: white;
+    padding: 17px;
+    border-left: 4px solid var(--green);
+    border-radius: 6px;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+.item h3 {
+    color: var(--green-dark);
+    margin-bottom: 5px;
+}
+
+.item p {
+    color: #666;
+    font-size: 14px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    background: white;
+    border-radius: 9px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    border: 1px solid #e4e8df;
+    padding: 13px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: var(--green);
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f5f7f1;
+}
+
+.note {
+    background: #edf2e9;
+    border-left: 4px solid var(--green);
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 5px;
+}
+
+.quiz-box {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px #0000000c;
+}
+
+.quiz-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: var(--green-dark);
+    font-weight: bold;
+}
+
+.question {
+    border-bottom: 1px solid #e8e8e8;
+    padding: 17px 0;
+}
+
+.question h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.answer {
+    display: block;
+    background: #f7f8f4;
+    padding: 10px 13px;
+    margin: 7px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.answer:hover {
+    background: var(--green-light);
+}
+
+.answer input {
+    margin-right: 8px;
+    accent-color: var(--green);
+}
+
+.result {
+    display: none;
+    background: var(--green-light);
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.result h2 {
+    color: var(--green-dark);
+}
+
+input[type="text"] {
+    padding: 11px;
+    border: 1px solid #c9d2c4;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 400px;
+    font-size: 15px;
+}
+
+footer {
+    background: var(--green-dark);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 30px;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+    nav {
+        justify-content: center;
+    }
+    section {
+        padding: 40px 5%;
+    }
+    .hero {
+        padding: 55px 18px;
+    }
+    .quiz-box {
+        padding: 17px;
+    }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>KHO TÀNG THÀNH NGỮ – TỤC NGỮ VIỆT NAM</h1>
-<p>Gìn giữ vẻ đẹp ngôn ngữ và văn hóa dân tộc</p>
+    <div class="logo">📖 KHO TÀNG VĂN HỌC</div>
+    <nav>
+        <a href="#home">Trang chủ</a>
+        <a href="#kho-tang">Kho tàng</a>
+        <a href="#kien-thuc">Kiến thức 12</a>
+        <a href="#luyen-tap">Thử thách</a>
+    </nav>
 </header>
 
-<nav>
-<a href="#home">Trang chủ</a>
-<a href="#thanhnngu">Thành ngữ</a>
-<a href="#tucngu">Tục ngữ</a>
-<a href="#kienthuc">Kiến thức 12</a>
-<a href="#luyentap">Luyện tập</a>
-</nav>
+<main>
 
-<main class="container">
-
-<section id="home" class="hero">
-<h2>Vẻ đẹp ngôn ngữ dân gian Việt Nam</h2>
-<p>Thành ngữ và tục ngữ là những viên ngọc quý trong kho tàng văn học dân gian. Qua lời ăn tiếng nói hằng ngày, ông cha gửi gắm kinh nghiệm sống, bài học đạo đức và cách ứng xử.</p>
-<a class="btn" href="#thanhnngu">Bắt đầu khám phá</a>
-</section>
-
-<section id="thanhnngu">
-<h2>I. Kho tàng thành ngữ</h2>
-<p>Thành ngữ là những cụm từ có cấu tạo ổn định, thường mang ý nghĩa hoàn chỉnh và có tính hình tượng.</p>
-<div class="grid">
-<article class="card"><h3>Ăn quả nhớ kẻ trồng cây</h3><p>Nhắc nhở con người phải biết ơn những người đã tạo ra thành quả cho mình.</p></article>
-<article class="card"><h3>Nước đến chân mới nhảy</h3><p>Chỉ sự chậm trễ, không chủ động chuẩn bị trước công việc.</p></article>
-<article class="card"><h3>Một nắng hai sương</h3><p>Diễn tả sự vất vả, chăm chỉ trong lao động.</p></article>
-<article class="card"><h3>Đầu voi đuôi chuột</h3><p>Chỉ công việc ban đầu có vẻ lớn lao nhưng kết quả lại nhỏ bé.</p></article>
-<article class="card"><h3>Chân lấm tay bùn</h3><p>Miêu tả sự vất vả, lam lũ của người lao động.</p></article>
-<article class="card"><h3>Đứng núi này trông núi nọ</h3><p>Chỉ người không hài lòng với những gì mình đang có.</p></article>
-</div>
-</section>
-
-<section id="tucngu">
-<h2>II. Kho tàng tục ngữ</h2>
-<p>Tục ngữ là những câu nói ngắn gọn, có nhịp điệu, đúc kết kinh nghiệm và tri thức của nhân dân.</p>
-<div class="grid">
-<article class="card"><h3>Có công mài sắt, có ngày nên kim</h3><p>Khuyên con người kiên trì, nhẫn nại thì sẽ đạt được thành công.</p></article>
-<article class="card"><h3>Đi một ngày đàng, học một sàng khôn</h3><p>Đi nhiều, trải nghiệm nhiều giúp mở rộng hiểu biết.</p></article>
-<article class="card"><h3>Uống nước nhớ nguồn</h3><p>Nhắc nhở truyền thống biết ơn và trân trọng cội nguồn.</p></article>
-<article class="card"><h3>Gần mực thì đen, gần đèn thì sáng</h3><p>Môi trường sống và những người xung quanh có ảnh hưởng đến mỗi người.</p></article>
-<article class="card"><h3>Lá lành đùm lá rách</h3><p>Đề cao tinh thần tương thân tương ái, giúp đỡ người khó khăn.</p></article>
-<article class="card"><h3>Thất bại là mẹ thành công</h3><p>Thất bại giúp con người rút kinh nghiệm và trưởng thành.</p></article>
-<article class="card"><h3>Học ăn, học nói, học gói, học mở</h3><p>Nhắc nhở con người phải học cách ứng xử và giao tiếp trong cuộc sống.</p></article>
-</div>
-</section>
-
-<section id="kienthuc">
-<h2>III. Bảng kiến thức Ngữ văn 12</h2>
-<p>Bảng khái quát một số thể loại và đặc điểm cơ bản để ôn tập.</p>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Thể loại</th><th>Đặc điểm khái quát</th><th>Yếu tố cần chú ý</th></tr></thead>
-<tbody>
-<tr><td>Tiểu thuyết</td><td>Tác phẩm tự sự có quy mô lớn, phản ánh đời sống rộng.</td><td>Cốt truyện, nhân vật, người kể chuyện.</td></tr>
-<tr><td>Truyện ngắn</td><td>Tác phẩm tự sự có dung lượng thường nhỏ, tập trung vào một tình huống.</td><td>Tình huống truyện, chi tiết, nhân vật.</td></tr>
-<tr><td>Thơ</td><td>Thể loại văn học thể hiện cảm xúc, suy tư bằng ngôn ngữ giàu hình ảnh.</td><td>Hình ảnh, nhịp điệu, vần, biện pháp tu từ.</td></tr>
-<tr><td>Kịch</td><td>Thể loại chủ yếu thể hiện qua hành động và lời thoại nhân vật.</td><td>Xung đột, hành động, đối thoại.</td></tr>
-<tr><td>Kí</td><td>Ghi chép, tái hiện người thật, việc thật với dấu ấn của người viết.</td><td>Sự kiện, nhân vật, cái tôi tác giả.</td></tr>
-</tbody>
-</table>
-</div>
-<p class="small">Bảng ôn tập khái quát, không thay thế nội dung cụ thể trong sách giáo khoa.</p>
-</section>
-
-<section id="luyentap">
-<h2>IV. Thử thách luyện tập</h2>
-<p>Chọn một mức độ, nhập họ tên và hoàn thành bài trắc nghiệm.</p>
-<div class="levels">
-<button class="level-btn active" onclick="chooseLevel(0,this)">Mức 1 – Cơ bản</button>
-<button class="level-btn" onclick="chooseLevel(1,this)">Mức 2 – Vận dụng</button>
-<button class="level-btn" onclick="chooseLevel(2,this)">Mức 3 – Nâng cao</button>
+<!-- TRANG CHỦ -->
+<div class="hero" id="home">
+    <small>GÌN GIỮ VẺ ĐẸP TIẾNG VIỆT</small>
+    <h1>KHO TÀNG THÀNH NGỮ<br>– TỤC NGỮ VIỆT NAM</h1>
+    <p>
+        Khám phá những câu nói dân gian giàu ý nghĩa,
+        lưu giữ kinh nghiệm sống và vẻ đẹp văn hóa của dân tộc Việt Nam.
+    </p>
+    <a href="#kho-tang" class="btn">Bắt đầu khám phá →</a>
 </div>
 
-<div class="quiz-box">
-<label for="studentName"><b>Họ và tên học sinh</b></label><br><br>
-<input id="studentName" type="text" maxlength="80" placeholder="Nhập họ và tên của bạn">
-<div id="quiz"></div>
-<button class="btn" onclick="submitQuiz()">Nộp bài và xem điểm</button>
-<div id="result" aria-live="polite"></div>
-<div id="status" aria-live="polite"></div>
-</div>
-</section>
-
+<!-- GIỚI THIỆU -->
 <section>
-<h2>V. Ý nghĩa của việc học thành ngữ, tục ngữ</h2>
-<div class="card">
-<p>Học thành ngữ, tục ngữ giúp chúng ta hiểu thêm về đời sống, kinh nghiệm và cách suy nghĩ của cha ông. Đồng thời, việc sử dụng đúng những câu nói dân gian còn góp phần làm cho lời nói và bài viết trở nên sinh động, giàu ý nghĩa.</p>
-</div>
+    <h2 class="section-title">Giới thiệu</h2>
+    <p class="section-desc">Những giá trị ngôn ngữ được lưu truyền qua nhiều thế hệ.</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>🌿 Thành ngữ</h3>
+            <p>Là những cụm từ có cấu tạo ổn định, biểu thị một ý nghĩa hoàn chỉnh, thường mang tính hình ảnh và biểu cảm.</p>
+        </div>
+        <div class="card">
+            <h3>🌾 Tục ngữ</h3>
+            <p>Là những câu nói ngắn gọn, có nhịp điệu, đúc kết kinh nghiệm, nhận xét hoặc bài học của nhân dân.</p>
+        </div>
+        <div class="card">
+            <h3>📚 Giá trị văn hóa</h3>
+            <p>Thể hiện trí tuệ, kinh nghiệm lao động, cách ứng xử và truyền thống tốt đẹp của người Việt.</p>
+        </div>
+    </div>
 </section>
+
+<!-- KHO TÀNG -->
+<section id="kho-tang">
+    <h2 class="section-title">Kho tàng thành ngữ – tục ngữ</h2>
+    <p class="section-desc">Tìm kiếm và khám phá những câu nói dân gian quen thuộc.</p>
+
+    <input class="search-box" id="searchInput"
+           type="text" placeholder="🔍 Tìm kiếm câu thành ngữ, tục ngữ..."
+           oninput="renderItems()">
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="changeTab('all',this)">Tất cả</button>
+        <button class="tab-btn" onclick="changeTab('thanhngu',this)">Thành ngữ</button>
+        <button class="tab-btn" onclick="changeTab('tucngu',this)">Tục ngữ</button>
+    </div>
+
+    <div class="item-list" id="itemList"></div>
+</section>
+
+<!-- KIẾN THỨC 12 -->
+<section id="kien-thuc">
+    <h2 class="section-title">Bảng kiến thức Ngữ văn 12</h2>
+    <p class="section-desc">Hệ thống hóa một số kiến thức khái quát về thể loại văn học.</p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Thể loại</th>
+                    <th>Khái niệm</th>
+                    <th>Đặc điểm cơ bản</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Tiểu thuyết</b></td>
+                    <td>Tác phẩm tự sự có quy mô lớn, phản ánh đời sống qua nhiều nhân vật và sự kiện.</td>
+                    <td>Cốt truyện tương đối phức tạp, hệ thống nhân vật phong phú, không gian và thời gian rộng.</td>
+                </tr>
+                <tr>
+                    <td><b>Truyện ngắn</b></td>
+                    <td>Tác phẩm tự sự có dung lượng nhỏ, thường tập trung vào một tình huống hoặc lát cắt đời sống.</td>
+                    <td>Số lượng nhân vật thường không nhiều, chi tiết cô đọng, kết cấu tập trung.</td>
+                </tr>
+                <tr>
+                    <td><b>Thơ</b></td>
+                    <td>Thể loại văn học thể hiện cảm xúc, tâm trạng và suy nghĩ của con người bằng ngôn từ giàu hình ảnh.</td>
+                    <td>Chú trọng nhịp điệu, vần, hình ảnh, ngôn ngữ hàm súc và các biện pháp tu từ.</td>
+                </tr>
+                <tr>
+                    <td><b>Kịch</b></td>
+                    <td>Thể loại văn học chủ yếu thể hiện hành động và xung đột thông qua lời thoại của nhân vật.</td>
+                    <td>Có đối thoại, độc thoại, hành động sân khấu và xung đột kịch.</td>
+                </tr>
+                <tr>
+                    <td><b>Kí</b></td>
+                    <td>Thể loại văn học ghi chép những con người, sự việc có thật, thể hiện góc nhìn của người viết.</td>
+                    <td>Tính xác thực, dấu ấn cá nhân, kết hợp giữa ghi chép và biểu đạt nghệ thuật.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="note">
+        <b>Ghi nhớ:</b> Khi tìm hiểu một tác phẩm, cần chú ý thể loại,
+        nội dung, chủ đề, nhân vật, người kể chuyện hoặc chủ thể trữ tình,
+        ngôn ngữ và các đặc sắc nghệ thuật. Đây là bảng ôn tập khái quát,
+        không thay thế nội dung cụ thể của từng bài trong sách giáo khoa.
+    </div>
+
+    <br>
+    <div class="cards">
+        <div class="card">
+            <h3>1. Tự sự</h3>
+            <p>Chú ý cốt truyện, tình huống, nhân vật, người kể chuyện, điểm nhìn và trình tự kể.</p>
+        </div>
+        <div class="card">
+            <h3>2. Trữ tình</h3>
+            <p>Chú ý cảm xúc, tâm trạng, hình ảnh, ngôn ngữ, nhịp điệu và chủ thể trữ tình.</p>
+        </div>
+        <div class="card">
+            <h3>3. Kịch</h3>
+            <p>Chú ý xung đột, hành động, lời thoại, nhân vật và diễn biến của tình huống kịch.</p>
+        </div>
+    </div>
+</section>
+
+<!-- LUYỆN TẬP -->
+<section id="luyen-tap">
+    <h2 class="section-title">Thử thách kiến thức</h2>
+    <p class="section-desc">Hoàn thành bài trắc nghiệm và lưu kết quả học tập.</p>
+
+    <div class="quiz-box">
+        <div class="quiz-info">
+            <span>📘 Trắc nghiệm Ngữ văn</span>
+            <span id="progress">12 câu hỏi</span>
+        </div>
+
+        <label for="studentName"><b>Họ và tên:</b></label>
+        <br><br>
+        <input type="text" id="studentName" placeholder="Nhập họ và tên của bạn...">
+
+        <div id="questions"></div>
+
+        <button class="btn" onclick="submitQuiz()">Nộp bài và xem điểm</button>
+        <button class="btn" style="background:#806b50" onclick="resetQuiz()">Làm lại</button>
+
+        <div class="result" id="result">
+            <h2 id="scoreText"></h2>
+            <p id="comment"></p>
+            <p id="saveStatus"></p>
+        </div>
+    </div>
+</section>
+
 </main>
 
 <footer>
-<p><b>KHO TÀNG THÀNH NGỮ – TỤC NGỮ VIỆT NAM</b></p>
-<p>Gìn giữ bản sắc – Lan tỏa tri thức</p>
+    <b>KHO TÀNG THÀNH NGỮ – TỤC NGỮ VIỆT NAM</b>
+    <p>Gìn giữ tiếng Việt – Lan tỏa giá trị văn hóa dân tộc.</p>
+    <small>Website học tập và ôn luyện Ngữ văn</small>
 </footer>
 
 <script>
-/* LINK GOOGLE APPS SCRIPT ĐÃ ĐƯỢC THAY */
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyXuN4lDeI434vhcQ2SPpxInSt2ZIOzoQ7tcE0CQEbMvhgs0H4-Kz22XIWWbwuaPrDjKQ/exec";
+// ================= KHO TÀNG =================
 
-const quizzes = [
-[
-{q:"Câu tục ngữ 'Có công mài sắt, có ngày nên kim' khuyên con người điều gì?",a:["Lười biếng","Kiên trì, nhẫn nại","Không cần cố gắng","Chỉ dựa vào may mắn"],c:1},
-{q:"'Uống nước nhớ nguồn' đề cao truyền thống nào?",a:["Lòng biết ơn","Tính cạnh tranh","Sự ích kỉ","Lòng tự cao"],c:0},
-{q:"Câu 'Lá lành đùm lá rách' thể hiện điều gì?",a:["Tinh thần đoàn kết, tương trợ","Sự ganh đua","Tính tiết kiệm","Sự tự lập tuyệt đối"],c:0},
-{q:"'Đi một ngày đàng, học một sàng khôn' nói về điều gì?",a:["Kinh nghiệm học hỏi qua trải nghiệm","Không cần học tập","Chỉ học qua sách","Tránh tiếp xúc xã hội"],c:0},
-{q:"Tục ngữ thường có đặc điểm nào?",a:["Dài dòng, không có ý nghĩa","Ngắn gọn, đúc kết kinh nghiệm","Chỉ dùng trong văn bản hành chính","Không có tính giáo dục"],c:1}
-],
-[
-{q:"Câu nào sau đây là tục ngữ?",a:["Nước đến chân mới nhảy","Một nắng hai sương","Có chí thì nên","Đầu voi đuôi chuột"],c:2},
-{q:"'Gần mực thì đen, gần đèn thì sáng' nhấn mạnh điều gì?",a:["Ảnh hưởng của môi trường sống","Tầm quan trọng của tiền bạc","Sức mạnh thể chất","Thời tiết"],c:0},
-{q:"Thành ngữ thường được sử dụng nhằm mục đích nào?",a:["Làm lời nói sinh động, hàm súc","Thay thế mọi câu văn","Chỉ dùng để kể chuyện","Tạo văn bản pháp luật"],c:0},
-{q:"'Đầu voi đuôi chuột' thường chỉ điều gì?",a:["Kết quả lớn hơn dự kiến","Mở đầu hoành tráng nhưng kết thúc nhỏ bé","Một việc rất nhanh","Sự đoàn kết"],c:1},
-{q:"Điểm khác biệt khái quát giữa tục ngữ và thành ngữ là gì?",a:["Tục ngữ thường diễn đạt một nhận xét hoặc kinh nghiệm; thành ngữ thường là cụm từ cố định","Thành ngữ luôn dài hơn tục ngữ","Tục ngữ không có nghĩa","Hai loại hoàn toàn giống nhau"],c:0}
-],
-[
-{q:"Trong truyện ngắn, yếu tố nào thường giữ vai trò quan trọng trong việc thúc đẩy diễn biến câu chuyện?",a:["Tình huống truyện","Chú thích cuối trang","Mục lục","Lời tựa"],c:0},
-{q:"Yếu tố nào thường nổi bật trong thể loại kịch?",a:["Xung đột và hành động nhân vật","Vần thơ","Chú giải từ ngữ","Miêu tả phong cảnh"],c:0},
-{q:"Đặc điểm nổi bật của thơ là gì?",a:["Ngôn ngữ giàu hình ảnh và cảm xúc","Chỉ có lời thoại","Chỉ ghi chép sự kiện","Không có nhịp điệu"],c:0},
-{q:"Kí thường gắn với đặc điểm nào?",a:["Ghi chép, tái hiện người thật và việc thật","Chỉ có nhân vật tưởng tượng","Chỉ gồm lời thoại","Luôn có cốt truyện li kì"],c:0},
-{q:"Khi phân tích một tác phẩm tự sự, cần chú ý những yếu tố nào?",a:["Nhân vật, cốt truyện, tình huống và người kể chuyện","Chỉ số lượng trang","Chỉ tên tác giả","Chỉ cách trình bày bìa"],c:0}
-]
+const items = [
+    {type:"thanhngu", title:"Ăn quả nhớ kẻ trồng cây", desc:"Nhắc nhở con người phải biết ơn những người đã tạo ra thành quả cho mình."},
+    {type:"thanhngu", title:"Uống nước nhớ nguồn", desc:"Khuyên con người luôn ghi nhớ công lao của những người đi trước."},
+    {type:"thanhngu", title:"Một nắng hai sương", desc:"Chỉ sự vất vả, cần cù trong lao động."},
+    {type:"thanhngu", title:"Chân lấm tay bùn", desc:"Chỉ sự vất vả, lam lũ của người lao động."},
+    {type:"thanhngu", title:"Đầu tắt mặt tối", desc:"Diễn tả sự bận rộn, vất vả trong công việc."},
+    {type:"thanhngu", title:"Nước đến chân mới nhảy", desc:"Chỉ thái độ chậm trễ, đến lúc cấp bách mới hành động."},
+    {type:"thanhngu", title:"Có công mài sắt, có ngày nên kim", desc:"Đề cao sự kiên trì, nhẫn nại."},
+    {type:"thanhngu", title:"Lá lành đùm lá rách", desc:"Đề cao tinh thần tương thân tương ái, giúp đỡ người khó khăn."},
+    {type:"thanhngu", title:"Gần mực thì đen, gần đèn thì sáng", desc:"Môi trường sống và những người xung quanh có ảnh hưởng đến mỗi người."},
+    {type:"thanhngu", title:"Chớ thấy sóng cả mà ngã tay chèo", desc:"Khuyên con người không nản lòng trước khó khăn."},
+
+    {type:"tucngu", title:"Có công mài sắt, có ngày nên kim", desc:"Kiên trì và cố gắng sẽ giúp con người đạt được mục tiêu."},
+    {type:"tucngu", title:"Đi một ngày đàng, học một sàng khôn", desc:"Đi nhiều, trải nghiệm nhiều giúp mở rộng hiểu biết."},
+    {type:"tucngu", title:"Thất bại là mẹ thành công", desc:"Thất bại đem lại bài học và kinh nghiệm quý giá."},
+    {type:"tucngu", title:"Gần mực thì đen, gần đèn thì sáng", desc:"Môi trường sống ảnh hưởng đến tính cách và nhận thức."},
+    {type:"tucngu", title:"Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao", desc:"Đề cao tinh thần đoàn kết."},
+    {type:"tucngu", title:"Tốt gỗ hơn tốt nước sơn", desc:"Đề cao phẩm chất bên trong hơn vẻ bề ngoài."},
+    {type:"tucngu", title:"Không thầy đố mày làm nên", desc:"Khẳng định vai trò của người thầy trong học tập."},
+    {type:"tucngu", title:"Học ăn, học nói, học gói, học mở", desc:"Nhắc nhở con người phải học cách ứng xử trong cuộc sống."},
+    {type:"tucngu", title:"Có chí thì nên", desc:"Người có ý chí và quyết tâm sẽ có thể đạt được thành công."},
+    {type:"tucngu", title:"Lửa thử vàng, gian nan thử sức", desc:"Khó khăn là cơ hội để kiểm chứng bản lĩnh và năng lực."}
 ];
 
-let currentLevel=0;
-let submittedLevels=[false,false,false];
+let currentTab = "all";
 
-function chooseLevel(level,button){
-currentLevel=level;
-document.querySelectorAll(".level-btn").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-document.getElementById("result").style.display="none";
-document.getElementById("status").textContent="";
+function changeTab(type, button) {
+    currentTab = type;
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+    renderItems();
+}
+
+function renderItems() {
+    const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+    const list = document.getElementById("itemList");
+
+    const filtered = items.filter(item => {
+        const matchType = currentTab === "all" || item.type === currentTab;
+        const matchText = item.title.toLowerCase().includes(keyword) ||
+                          item.desc.toLowerCase().includes(keyword);
+        return matchType && matchText;
+    });
+
+    if (!filtered.length) {
+        list.innerHTML = "<p>Không tìm thấy nội dung phù hợp.</p>";
+        return;
+    }
+
+    list.innerHTML = filtered.map(item => `
+        <div class="item">
+            <span class="tag">${item.type === "thanhngu" ? "Thành ngữ" : "Tục ngữ"}</span>
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+        </div>
+    `).join("");
+}
+
+renderItems();
+
+// ================= CÂU HỎI =================
+
+const quiz = [
+    {
+        q:"Tiểu thuyết thuộc loại hình văn học nào?",
+        a:["Tự sự","Trữ tình","Kịch","Nghị luận"],
+        c:0
+    },
+    {
+        q:"Đặc điểm nổi bật của truyện ngắn là gì?",
+        a:["Dung lượng lớn, nhiều tuyến nhân vật","Dung lượng nhỏ, thường tập trung vào một tình huống","Chỉ sử dụng lời thoại","Chỉ thể hiện cảm xúc"],
+        c:1
+    },
+    {
+        q:"Yếu tố nào thường giữ vai trò quan trọng trong thơ?",
+        a:["Số lượng nhân vật","Hành động sân khấu","Hình ảnh và nhịp điệu","Cốt truyện phức tạp"],
+        c:2
+    },
+    {
+        q:"Kịch chủ yếu thể hiện nội dung thông qua yếu tố nào?",
+        a:["Lời thoại và hành động nhân vật","Lời bình của người kể chuyện","Vần và nhịp","Các đoạn miêu tả dài"],
+        c:0
+    },
+    {
+        q:"Đặc điểm quan trọng của thể kí là gì?",
+        a:["Hoàn toàn hư cấu","Gắn với người thật, việc thật","Chỉ có nhân vật tưởng tượng","Không có dấu ấn người viết"],
+        c:1
+    },
+    {
+        q:"Trong tác phẩm tự sự, người kể chuyện có vai trò gì?",
+        a:["Tổ chức và kể lại câu chuyện","Chỉ tạo vần cho văn bản","Chỉ xuất hiện trong thơ","Thay thế tất cả nhân vật"],
+        c:0
+    },
+    {
+        q:"Xung đột kịch thường góp phần tạo nên điều gì?",
+        a:["Nhịp điệu thơ","Diễn biến và sức hấp dẫn của vở kịch","Vần điệu trong câu văn","Cách gieo vần"],
+        c:1
+    },
+    {
+        q:"Chủ thể trữ tình thường gắn với yếu tố nào?",
+        a:["Cảm xúc, suy nghĩ được thể hiện trong thơ","Hệ thống sự kiện lịch sử","Lời chỉ dẫn sân khấu","Các mốc thời gian"],
+        c:0
+    },
+    {
+        q:"Thành ngữ thường có đặc điểm nào?",
+        a:["Là một văn bản dài","Có cấu tạo tương đối ổn định và ý nghĩa hàm súc","Chỉ dùng trong văn bản hành chính","Không có ý nghĩa biểu cảm"],
+        c:1
+    },
+    {
+        q:"Tục ngữ thường đúc kết điều gì?",
+        a:["Kinh nghiệm và bài học trong cuộc sống","Cốt truyện của tiểu thuyết","Lời thoại của nhân vật kịch","Các quy tắc ngữ pháp nước ngoài"],
+        c:0
+    },
+    {
+        q:"Khi phân tích truyện, yếu tố nào cần được chú ý?",
+        a:["Tình huống, nhân vật và người kể chuyện","Chỉ số lượng câu thơ","Chỉ cách gieo vần","Chỉ số lượng hồi kịch"],
+        c:0
+    },
+    {
+        q:"Biện pháp tu từ trong văn học có tác dụng chủ yếu nào?",
+        a:["Làm mất đi ý nghĩa văn bản","Tăng sức gợi hình, gợi cảm và hiệu quả biểu đạt","Chỉ kéo dài câu văn","Thay thế hoàn toàn nội dung"],
+        c:1
+    }
+];
+
+function renderQuiz() {
+    const box = document.getElementById("questions");
+
+    box.innerHTML = quiz.map((q, i) => `
+        <div class="question">
+            <h3>Câu ${i + 1}. ${q.q}</h3>
+            ${q.a.map((answer, j) => `
+                <label class="answer">
+                    <input type="radio" name="q${i}" value="${j}">
+                    ${String.fromCharCode(65+j)}. ${answer}
+                </label>
+            `).join("")}
+        </div>
+    `).join("");
+}
+
 renderQuiz();
+
+// ================= GOOGLE SHEETS =================
+
+// Địa chỉ Apps Script bạn đã cung cấp
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyXuN4lDeI434vhcQ2SPpxInSt2ZIOzoQ7tcE0CQEbMvhgs0H4-Kz22XIWWbwuaPrDjKQ/exec";
+
+let isSubmitting = false;
+
+async function submitQuiz() {
+    if (isSubmitting) return;
+
+    const name = document.getElementById("studentName").value.trim();
+
+    if (!name) {
+        alert("Bạn hãy nhập họ và tên trước khi nộp bài nhé!");
+        document.getElementById("studentName").focus();
+        return;
+    }
+
+    let score = 0;
+    let answered = 0;
+
+    quiz.forEach((q, i) => {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+
+        if (selected) {
+            answered++;
+            if (Number(selected.value) === q.c) score++;
+        }
+    });
+
+    if (answered < quiz.length) {
+        const confirmSubmit = confirm(
+            `Bạn mới trả lời ${answered}/${quiz.length} câu. Bạn vẫn muốn nộp bài chứ?`
+        );
+        if (!confirmSubmit) return;
+    }
+
+    const result = document.getElementById("result");
+    result.style.display = "block";
+
+    document.getElementById("scoreText").textContent =
+        `Kết quả: ${score}/${quiz.length} câu đúng`;
+
+    let comment = "";
+
+    if (score >= 10) comment = "Rất tốt! Bạn đã nắm khá vững kiến thức.";
+    else if (score >= 7) comment = "Khá tốt! Hãy tiếp tục ôn luyện nhé.";
+    else if (score >= 5) comment = "Bạn đã có kiến thức cơ bản, cần luyện tập thêm.";
+    else comment = "Đừng nản lòng! Hãy xem lại bảng kiến thức và thử sức lần nữa.";
+
+    document.getElementById("comment").textContent = comment;
+    document.getElementById("saveStatus").textContent = "Đang gửi kết quả đến bảng điểm...";
+
+    isSubmitting = true;
+
+    const payload = {
+        name: name,
+        level: "Trắc nghiệm Ngữ văn 12",
+        score: score,
+        total: quiz.length
+    };
+
+    try {
+        // Gửi dữ liệu đến Google Apps Script
+        // no-cors không cho phép đọc phản hồi từ máy chủ.
+        await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            body: new URLSearchParams({
+                payload: JSON.stringify(payload)
+            })
+        });
+
+        document.getElementById("saveStatus").textContent =
+            "Đã gửi yêu cầu lưu kết quả. Hãy kiểm tra trang tính KetQua để xác nhận dữ liệu.";
+
+    } catch (error) {
+        document.getElementById("saveStatus").textContent =
+            "Chưa gửi được dữ liệu. Hãy kiểm tra kết nối mạng và cấu hình Apps Script.";
+    } finally {
+        isSubmitting = false;
+    }
+
+    result.scrollIntoView({behavior:"smooth", block:"center"});
 }
 
-function renderQuiz(){
-const quiz=quizzes[currentLevel];
-document.getElementById("quiz").innerHTML=quiz.map((item,index)=>`
-<div class="question">
-<p>Câu ${index+1}. ${item.q}</p>
-${item.a.map((answer,i)=>`
-<label class="answer">
-<input type="radio" name="q${index}" value="${i}" ${submittedLevels[currentLevel]?"disabled":""}>
-${String.fromCharCode(65+i)}. ${answer}
-</label>`).join("")}
-</div>`).join("");
-if(submittedLevels[currentLevel]){
-document.getElementById("quiz").querySelectorAll("input").forEach(x=>x.disabled=true);
-}
-}
+function resetQuiz() {
+    if (!confirm("Bạn có muốn làm lại bài trắc nghiệm?")) return;
 
-function escapeHTML(value){
-return value.replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-})[char]);
-}
+    document.querySelectorAll('input[type="radio"]').forEach(input => {
+        input.checked = false;
+    });
 
-function submitQuiz(){
-if(submittedLevels[currentLevel]){
-alert("Bạn đã nộp mức này rồi. Bạn có thể chọn mức khác!");
-return;
+    document.getElementById("result").style.display = "none";
+    document.getElementById("studentName").value = "";
+    window.scrollTo({top:document.getElementById("luyen-tap").offsetTop, behavior:"smooth"});
 }
-const name=document.getElementById("studentName").value.trim();
-if(!name){
-alert("Bạn hãy nhập họ và tên trước khi nộp bài!");
-document.getElementById("studentName").focus();
-return;
-}
-const quiz=quizzes[currentLevel];
-let score=0,answered=0;
-quiz.forEach((item,index)=>{
-const selected=document.querySelector(`input[name="q${index}"]:checked`);
-if(selected){
-answered++;
-if(Number(selected.value)===item.c)score++;
-}
-});
-if(answered<quiz.length){
-alert("Bạn hãy hoàn thành tất cả câu hỏi trước khi nộp bài!");
-return;
-}
-submittedLevels[currentLevel]=true;
-const levelName=["Mức 1 – Cơ bản","Mức 2 – Vận dụng","Mức 3 – Nâng cao"][currentLevel];
-const result=document.getElementById("result");
-result.style.display="block";
-result.innerHTML=`
-<h3>Kết quả bài làm</h3>
-<p>Học sinh: <b>${escapeHTML(name)}</b></p>
-<p>Mức luyện tập: <b>${levelName}</b></p>
-<p>Số câu đúng: <b>${score}/${quiz.length}</b></p>
-<p>Điểm: <b>${(score/quiz.length*10).toFixed(1)}/10</b></p>
-<p>${score===quiz.length?"Xuất sắc! Bạn đã trả lời đúng tất cả câu hỏi.":score>=3?"Khá tốt! Hãy tiếp tục phát huy nhé.":"Bạn hãy ôn lại kiến thức và thử sức lần tiếp theo nhé."}</p>`;
-renderQuiz();
-saveResult(name,levelName,score,quiz.length);
-}
-
-async function saveResult(name,level,score,total){
-const status=document.getElementById("status");
-status.textContent="Đang gửi kết quả đến Google Sheets...";
-try{
-await fetch(SCRIPT_URL,{
-method:"POST",
-mode:"no-cors",
-body:new URLSearchParams({
-payload:JSON.stringify({
-name:name,
-level:level,
-score:score,
-total:total
-})
-})
-});
-status.textContent="Đã gửi yêu cầu lưu kết quả. Hãy kiểm tra Google Sheets sau ít giây.";
-}catch(error){
-status.textContent="Chưa gửi được kết quả. Hãy kiểm tra kết nối hoặc thử lại.";
-}
-}
-
-renderQuiz();
 </script>
+
 </body>
 </html>
