@@ -39,7 +39,6 @@ header{
     border-bottom:5px solid var(--gold);
 }
 header h1{
-    font-family:Arial,Helvetica,sans-serif;
     font-size:clamp(22px,4.5vw,34px);
     font-weight:700;
     margin:0 0 8px;
@@ -82,9 +81,7 @@ section{
 }
 h2{
     color:var(--dark);
-    font-family:Arial,Helvetica,sans-serif;
     font-size:21px;
-    font-weight:700;
     margin-top:0;
     border-bottom:1px solid var(--line);
     padding-bottom:8px;
@@ -140,7 +137,12 @@ tr:nth-child(even){background:#fbfcf9}
     margin-bottom:16px;
     border:1px solid var(--line);
 }
-.student-info label{display:block;font-weight:bold;color:var(--dark);margin-bottom:6px}
+.student-info label{
+    display:block;
+    font-weight:bold;
+    color:var(--dark);
+    margin-bottom:6px
+}
 .student-info input{
     width:100%;
     padding:10px 12px;
@@ -205,7 +207,7 @@ footer{
     font-size:13px;
 }
 
-/* --- Hình ảnh minh họa văn học dân gian --- */
+/* Ảnh bìa */
 .hero-art{
     min-height:230px;
     display:flex;
@@ -216,59 +218,56 @@ footer{
     color:#fff;
     background:
       linear-gradient(0deg,rgba(25,43,29,.78),rgba(25,43,29,.05)),
-      url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85") center 55%/cover;
+      url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=85") center 55%/cover;
     box-shadow:0 8px 22px rgba(42,64,45,.13);
 }
-.hero-art strong{font-size:clamp(18px,3vw,25px);text-shadow:0 2px 8px #1d2b20}
-.literary-gallery{
+.hero-art strong{
+    font-size:clamp(18px,3vw,25px);
+    text-shadow:0 2px 8px #1d2b20
+}
+
+/* Ảnh chụp đời thực gắn trực tiếp với từng câu dân gian */
+.verse-card{
     display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:13px;
-    margin:16px 0 20px;
-}
-.literary-card{
-    overflow:hidden;
-    border:1px solid var(--line);
-    border-radius:10px;
-    background:#fff;
-    box-shadow:0 3px 12px rgba(42,64,45,.06);
-}
-.literary-card img{
-    display:block;
-    width:100%;
-    height:155px;
-    object-fit:cover;
-    transition:transform .35s ease;
-}
-.literary-card:hover img{transform:scale(1.04)}
-.literary-card .image-caption{padding:10px 12px}
-.literary-card b{display:block;color:var(--dark);margin-bottom:2px}
-.literary-card small{color:#68736a;line-height:1.5}
-.poem-image{
-    display:grid;
-    grid-template-columns: minmax(110px, 34%) 1fr;
-    gap:14px;
+    grid-template-columns:minmax(0,38%) minmax(0,1fr);
+    gap:15px;
     align-items:center;
-    padding:10px;
-    margin:13px 0;
-    border:1px solid var(--line);
-    border-radius:10px;
+    margin:16px 0;
+    padding:11px;
     background:#fff;
+    border:1px solid var(--line);
+    border-radius:11px;
+    box-shadow:0 3px 12px rgba(42,64,45,.055);
 }
-.poem-image img{
+.verse-card img{
     width:100%;
-    height:125px;
+    height:190px;
     object-fit:cover;
-    border-radius:7px;
+    border-radius:8px;
+    display:block;
 }
-.poem-image p{margin:5px 0}
-.image-note{font-size:12px;color:#758077;margin-top:4px}
+.verse-card .verse-text{padding:4px 5px}
+.verse-card .verse-text b{
+    color:var(--dark);
+    font-size:16px;
+}
+.verse-card .verse-text p{margin:7px 0}
+.verse-card .meaning{
+    font-size:14px;
+    color:#59645b;
+    margin-top:9px;
+}
+.photo-credit{
+    font-size:11px;
+    color:#7a847b;
+    margin-top:5px;
+}
 @media(max-width:560px){
-    .literary-gallery{grid-template-columns:1fr 1fr;gap:8px}
-    .literary-card img{height:115px}
-    .literary-card .image-caption{padding:8px}
-    .poem-image{grid-template-columns:1fr}
-    .poem-image img{height:165px}
+    .verse-card{
+        grid-template-columns:1fr;
+        gap:9px;
+    }
+    .verse-card img{height:190px}
 }
 </style>
 </head>
@@ -282,7 +281,7 @@ footer{
 
 <nav>
     <a href="#trangchu">Trang chủ</a>
-    <a href="#ca dao">Ca dao</a>
+    <a href="#cadao">Ca dao</a>
     <a href="#tucngu">Tục ngữ</a>
     <a href="#baitap">Bài tập</a>
     <a href="#ketqua">Kết quả</a>
@@ -292,7 +291,8 @@ footer{
 
 <section id="trangchu">
     <h2>CHÀO MỪNG BẠN ĐẾN VỚI WEBSITE!</h2>
-    <div class="hero-art" role="img" aria-label="Phong cảnh thiên nhiên Việt Nam gợi không gian văn học dân gian">
+
+    <div class="hero-art">
         <strong>Hồn quê trong từng câu hát – Trí tuệ trong mỗi lời ăn tiếng nói</strong>
     </div>
 
@@ -359,7 +359,7 @@ footer{
     </div>
 </section>
 
-<section id="ca dao">
+<section id="cadao">
     <h2>🌿 CA DAO VIỆT NAM</h2>
 
     <h3>1. Khái niệm</h3>
@@ -369,63 +369,122 @@ footer{
         tình cảm, tâm tư và những suy nghĩ của nhân dân.
     </p>
 
-    <h3>2. Không gian hình ảnh trong ca dao</h3>
+    <h3>2. Hình ảnh đời thực gắn với từng câu ca dao</h3>
 
-    <div class="literary-gallery" aria-label="Hình ảnh gợi cảm hứng ca dao">
-      <article class="literary-card">
-        <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=700&q=80" alt="Lá cây xanh mướt, gợi hình ảnh thiên nhiên trong ca dao" loading="lazy">
-        <div class="image-caption"><b>Thiên nhiên và quê hương</b><small>Hình ảnh gần gũi, mộc mạc thường đi vào lời ca dân gian.</small></div>
-      </article>
-      <article class="literary-card">
-        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=80" alt="Hoa sen và hoa đồng nội" loading="lazy">
-        <div class="image-caption"><b>Vẻ đẹp thanh cao</b><small>Gợi liên tưởng đến hình tượng hoa sen trong câu ca dao.</small></div>
-      </article>
-      <article class="literary-card">
-        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=700&q=80" alt="Gia đình quây quần bên nhau" loading="lazy">
-        <div class="image-caption"><b>Tình cảm gia đình</b><small>Tình cha mẹ, lòng hiếu thảo và sự gắn bó thân thương.</small></div>
-      </article>
-      <article class="literary-card">
-        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=80" alt="Dòng nước và mặt biển yên bình" loading="lazy">
-        <div class="image-caption"><b>Tình người – nghĩa đồng bào</b><small>Gợi sự sẻ chia, yêu thương và đoàn kết trong ca dao.</small></div>
-      </article>
-    </div>
+    <article class="verse-card">
+      <img
+        src="https://images.unsplash.com/photo-1716097782157-41aa8f128003?auto=format&fit=crop&w=1000&q=85"
+        alt="Quả bí xanh đang lớn trên dây trong vườn"
+        loading="lazy">
+      <div class="verse-text">
+        <b>Bầu ơi thương lấy bí cùng</b><br>
+        Tuy rằng khác giống nhưng chung một giàn.
 
-    <h3>3. Một số câu ca dao tiêu biểu</h3>
+        <p class="meaning">
+            <b>Ý nghĩa:</b> Khuyên con người dù khác nhau về hoàn cảnh hay
+            nguồn gốc vẫn phải biết yêu thương, đoàn kết và giúp đỡ nhau.
+        </p>
+        <div class="photo-credit">
+            Ảnh chụp quả họ bầu bí trên dây leo – minh họa hình ảnh “bầu”, “bí”.
+        </div>
+      </div>
+    </article>
 
-    <div class="callout">
+    <article class="verse-card">
+      <img
+        src="https://images.unsplash.com/photo-1741427328834-6db5afd47367?auto=format&fit=crop&w=1000&q=85"
+        alt="Người cha nắm tay con đi dạo"
+        loading="lazy">
+      <div class="verse-text">
         <b>Công cha như núi Thái Sơn</b><br>
         Nghĩa mẹ như nước trong nguồn chảy ra.<br>
         Một lòng thờ mẹ kính cha,<br>
         Cho tròn chữ hiếu mới là đạo con.
-        <p><i>Ý nghĩa:</i> Ca ngợi công lao cha mẹ và nhắc nhở con cái phải hiếu thảo.</p>
-    </div>
 
-    <div class="callout">
+        <p class="meaning">
+            <b>Ý nghĩa:</b> Ca ngợi công lao sinh thành, dưỡng dục to lớn
+            của cha mẹ; nhắc nhở con cái phải kính trọng, yêu thương và hiếu thảo.
+        </p>
+        <div class="photo-credit">
+            Ảnh chụp cha và con nắm tay nhau – gợi tình phụ tử, công ơn dưỡng dục.
+        </div>
+      </div>
+    </article>
+
+    <article class="verse-card">
+      <img
+        src="https://images.unsplash.com/photo-1764267703828-843753961a1e?auto=format&fit=crop&w=1000&q=85"
+        alt="Mẹ và con gần gũi, thể hiện tình mẫu tử"
+        loading="lazy">
+      <div class="verse-text">
+        <b>Hình ảnh tình mẫu tử</b>
+        <p class="meaning">
+            Ảnh đời thực về mẹ và con giúp người học liên hệ với câu
+            “Nghĩa mẹ như nước trong nguồn chảy ra”, nói về tình yêu thương
+            và sự chăm sóc bền bỉ của mẹ.
+        </p>
+        <div class="photo-credit">
+            Ảnh chụp mẹ và con – minh họa tình mẫu tử.
+        </div>
+      </div>
+    </article>
+
+    <article class="verse-card">
+      <img
+        src="https://images.unsplash.com/photo-1702047109910-43af92894dc1?auto=format&fit=crop&w=1000&q=85"
+        alt="Những người cùng đặt tay vào nhau thể hiện tinh thần đoàn kết"
+        loading="lazy">
+      <div class="verse-text">
         <b>Nhiễu điều phủ lấy giá gương</b><br>
         Người trong một nước phải thương nhau cùng.
-        <p><i>Ý nghĩa:</i> Khuyên con người biết đoàn kết, yêu thương và giúp đỡ đồng bào.</p>
-    </div>
 
-    <div class="poem-image">
-      <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=700&q=80" alt="Hoa và lá xanh trong thiên nhiên, minh họa hình tượng hoa sen" loading="lazy">
-      <div>
-        <b>Hình tượng hoa sen – vẻ đẹp thanh cao</b>
-        <p>Trong đầm gì đẹp bằng sen<br>Lá xanh bông trắng lại chen nhị vàng.</p>
-        <small class="image-note">Ảnh minh họa thiên nhiên; câu ca dao được giữ nguyên ở phần nội dung bên dưới.</small>
+        <p class="meaning">
+            <b>Ý nghĩa:</b> Khuyên người Việt Nam phải biết yêu thương,
+            đùm bọc, đoàn kết và giúp đỡ đồng bào khi gặp khó khăn.
+        </p>
+        <div class="photo-credit">
+            Ảnh chụp mọi người cùng đặt tay vào nhau – minh họa tinh thần đoàn kết, gắn bó.
+        </div>
       </div>
-    </div>
+    </article>
 
-    <div class="callout">
+    <article class="verse-card">
+      <img
+        src="https://images.unsplash.com/photo-1775748526061-1da78abf7b27?auto=format&fit=crop&w=1000&q=85"
+        alt="Đầm sen với hoa sen và lá sen trên mặt nước"
+        loading="lazy">
+      <div class="verse-text">
         <b>Trong đầm gì đẹp bằng sen</b><br>
         Lá xanh bông trắng lại chen nhị vàng.
-        <p><i>Ý nghĩa:</i> Ca ngợi vẻ đẹp của hoa sen, gợi liên tưởng đến phẩm chất thanh cao.</p>
-    </div>
 
-    <div class="callout">
+        <p class="meaning">
+            <b>Ý nghĩa:</b> Ca ngợi vẻ đẹp hài hòa, thanh khiết của hoa sen;
+            hình tượng sen còn gợi phẩm chất trong sạch, thanh cao.
+        </p>
+        <div class="photo-credit">
+            Ảnh chụp đầm sen – hình ảnh thực tế tương ứng trực tiếp với câu ca dao.
+        </div>
+      </div>
+    </article>
+
+    <article class="verse-card">
+      <img
+        src="https://images.unsplash.com/photo-1771098206672-8996549a59f2?auto=format&fit=crop&w=1000&q=85"
+        alt="Các cuộn vải nhiều màu được bày trong cửa hàng vải ở Hà Nội"
+        loading="lazy">
+      <div class="verse-text">
         <b>Thân em như tấm lụa đào</b><br>
         Phất phơ giữa chợ biết vào tay ai.
-        <p><i>Ý nghĩa:</i> Thể hiện thân phận bấp bênh và nỗi niềm của người phụ nữ trong xã hội xưa.</p>
-    </div>
+
+        <p class="meaning">
+            <b>Ý nghĩa:</b> Thể hiện thân phận bấp bênh, phụ thuộc và nỗi lo âu
+            của người phụ nữ trong xã hội xưa.
+        </p>
+        <div class="photo-credit">
+            Ảnh chụp vải vóc tại cửa hàng vải ở Hà Nội – gợi hình ảnh “tấm lụa đào”.
+        </div>
+      </div>
+    </article>
 </section>
 
 <section id="tucngu">
@@ -438,68 +497,129 @@ footer{
         về thiên nhiên, lao động, đời sống và cách ứng xử.
     </p>
 
-    <h3>2. Những chủ đề quen thuộc trong tục ngữ</h3>
+    <h3>2. Một số câu tục ngữ kèm ảnh chụp đời thực</h3>
 
-    <div class="literary-gallery" aria-label="Hình ảnh minh họa các chủ đề tục ngữ">
-      <article class="literary-card">
-        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=80" alt="Cánh đồng nông nghiệp" loading="lazy">
-        <div class="image-caption"><b>Kinh nghiệm lao động</b><small>Quan sát thiên nhiên, mùa vụ và sản xuất.</small></div>
-      </article>
-      <article class="literary-card">
-        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=80" alt="Ánh nắng bình minh trên phong cảnh" loading="lazy">
-        <div class="image-caption"><b>Kinh nghiệm thiên nhiên</b><small>Đúc kết từ những hiện tượng quen thuộc quanh ta.</small></div>
-      </article>
-      <article class="literary-card">
-        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=80" alt="Nhóm bạn cùng nhau vui vẻ" loading="lazy">
-        <div class="image-caption"><b>Đoàn kết, sẻ chia</b><small>Những lời khuyên về cách sống và cách ứng xử.</small></div>
-      </article>
-      <article class="literary-card">
-        <img src="https://images.unsplash.com/photo-1506784983877-45594affa4c1?auto=format&fit=crop&w=700&q=80" alt="Con đường hướng về phía chân trời" loading="lazy">
-        <div class="image-caption"><b>Ý chí và nghị lực</b><small>Bài học về sự kiên trì, quyết tâm trong cuộc sống.</small></div>
-      </article>
-    </div>
-
-    <h3>3. Một số câu tục ngữ tiêu biểu</h3>
-
-    <div class="callout">
+    <article class="verse-card">
+      <img
+        src="https://images.unsplash.com/photo-1691315040131-8785183c20e8?auto=format&fit=crop&w=1000&q=85"
+        alt="Người thợ rèn dùng búa rèn kim loại trên đe"
+        loading="lazy">
+      <div class="verse-text">
         <b>Có công mài sắt, có ngày nên kim.</b>
-        <p><i>Ý nghĩa:</i> Khuyên con người kiên trì, nhẫn nại thì sẽ đạt được thành công.</p>
-    </div>
 
-    <div class="callout">
+        <p class="meaning">
+            <b>Ý nghĩa:</b> Khuyên con người phải kiên trì, nhẫn nại,
+            chăm chỉ và không bỏ cuộc; có quyết tâm thì sẽ đạt được mục tiêu.
+        </p>
+        <div class="photo-credit">
+            Ảnh chụp người thợ rèn đang rèn kim loại – liên hệ trực tiếp với hình ảnh mài sắt thành kim.
+        </div>
+      </div>
+    </article>
+
+    <article class="verse-card">
+      <img
+        src="https://images.unsplash.com/photo-1478641300939-0ec5188d3802?auto=format&fit=crop&w=1000&q=85"
+        alt="Bình mực và bút viết đặt trên bàn học"
+        loading="lazy">
+      <div class="verse-text">
         <b>Gần mực thì đen, gần đèn thì sáng.</b>
-        <p><i>Ý nghĩa:</i> Môi trường sống và những người xung quanh có ảnh hưởng đến mỗi người.</p>
-    </div>
 
-    <div class="callout">
+        <p class="meaning">
+            <b>Ý nghĩa:</b> Môi trường sống và những người xung quanh có ảnh hưởng
+            đến suy nghĩ, hành động, nhân cách của mỗi người.
+            Vì vậy cần chọn bạn tốt và môi trường tích cực.
+        </p>
+        <div class="photo-credit">
+            Ảnh chụp lọ mực và đồ dùng viết – minh họa hình ảnh “mực” trong câu tục ngữ.
+        </div>
+      </div>
+    </article>
+
+    <article class="verse-card">
+      <img
+        src="https://images.unsplash.com/photo-1666136472238-403dd37238b5?auto=format&fit=crop&w=1000&q=85"
+        alt="Dòng suối nước chảy qua đá từ vùng núi"
+        loading="lazy">
+      <div class="verse-text">
         <b>Uống nước nhớ nguồn.</b>
-        <p><i>Ý nghĩa:</i> Nhắc nhở con người phải biết ơn cội nguồn và những người đi trước.</p>
-    </div>
 
-    <div class="callout">
+        <p class="meaning">
+            <b>Ý nghĩa:</b> Nhắc nhở con người phải biết ơn cội nguồn,
+            tổ tiên và những người đã tạo dựng thành quả để thế hệ sau được hưởng.
+        </p>
+        <div class="photo-credit">
+            Ảnh chụp dòng nước chảy từ núi – gợi hình ảnh “nguồn” nước, nhắc nhớ nơi bắt đầu.
+        </div>
+      </div>
+    </article>
+
+    <article class="verse-card">
+      <img
+        src="https://images.unsplash.com/photo-1696523683663-164a0d20ae3d?auto=format&fit=crop&w=1000&q=85"
+        alt="Người đi bộ leo lên con đường núi đá"
+        loading="lazy">
+      <div class="verse-text">
         <b>Có chí thì nên.</b>
-        <p><i>Ý nghĩa:</i> Đề cao ý chí, nghị lực và quyết tâm trong cuộc sống.</p>
-    </div>
 
-    <div class="callout">
+        <p class="meaning">
+            <b>Ý nghĩa:</b> Đề cao ý chí, nghị lực và quyết tâm.
+            Người có mục tiêu, biết cố gắng và bền bỉ sẽ có cơ hội đạt được thành công.
+        </p>
+        <div class="photo-credit">
+            Ảnh chụp người leo đường núi – minh họa nỗ lực vượt khó để tiến lên.
+        </div>
+      </div>
+    </article>
+
+    <article class="verse-card">
+      <img
+        src="https://images.unsplash.com/photo-1702047109910-43af92894dc1?auto=format&fit=crop&w=1000&q=85"
+        alt="Mọi người cùng đặt tay vào nhau thể hiện sự sẻ chia"
+        loading="lazy">
+      <div class="verse-text">
         <b>Lá lành đùm lá rách.</b>
-        <p><i>Ý nghĩa:</i> Khuyên mọi người yêu thương, giúp đỡ nhau khi gặp khó khăn.</p>
-    </div>
 
-    <div class="callout">
+        <p class="meaning">
+            <b>Ý nghĩa:</b> Khuyên mọi người biết yêu thương, đùm bọc
+            và giúp đỡ những người có hoàn cảnh khó khăn hơn mình.
+        </p>
+        <div class="photo-credit">
+            Ảnh chụp mọi người cùng chung tay – minh họa tinh thần tương trợ, sẻ chia.
+        </div>
+      </div>
+    </article>
+
+    <article class="verse-card">
+      <img
+        src="https://images.unsplash.com/photo-1723121950843-67130dbb5af6?auto=format&fit=crop&w=1000&q=85"
+        alt="Con chuồn chuồn đậu trên cành cây, nhìn rõ đôi cánh"
+        loading="lazy">
+      <div class="verse-text">
         <b>Chuồn chuồn bay thấp thì mưa, bay cao thì nắng, bay vừa thì râm.</b>
-        <p><i>Ý nghĩa:</i> Thể hiện kinh nghiệm dân gian trong việc quan sát thiên nhiên để dự đoán thời tiết.</p>
-    </div>
+
+        <p class="meaning">
+            <b>Ý nghĩa:</b> Thể hiện kinh nghiệm dân gian trong việc quan sát
+            hoạt động của chuồn chuồn để dự đoán thời tiết.
+        </p>
+        <div class="photo-credit">
+            Ảnh chụp chuồn chuồn ngoài tự nhiên – đúng hình ảnh con vật được nhắc đến trong câu tục ngữ.
+        </div>
+      </div>
+    </article>
 </section>
 
 <section id="baitap">
     <h2>THỬ THÁCH KIẾN THỨC</h2>
     <p>
-        Nhập thông tin người làm bài bên dưới để hệ thống lưu kết quả tự động về Google Sheets sau khi nộp bài.
+        Nhập thông tin người làm bài bên dưới để hệ thống lưu kết quả tự động
+        về Google Sheets sau khi nộp bài.
     </p>
 
     <div class="student-info">
-        <label for="studentName">Họ và tên người làm bài <span style="color:#c0392b">*</span></label>
+        <label for="studentName">
+            Họ và tên người làm bài <span style="color:#c0392b">*</span>
+        </label>
         <input type="text" id="studentName" placeholder="Ví dụ: Lê An Nam - 12A4">
     </div>
 
@@ -538,7 +658,7 @@ footer{
 
     <p>
         Sau khi hoàn thành bài tập, hệ thống sẽ hiển thị số câu đúng,
-        điểm số và tự động gửi dữ liệu về trang tính <b>KetQua</b> trên Google Sheets.
+        điểm số và gửi dữ liệu về trang tính <b>KetQua</b> trên Google Sheets.
     </p>
 
     <div class="callout">
@@ -794,12 +914,24 @@ async function submitQuiz() {
             body: JSON.stringify(payload)
         });
         syncStatusEl.style.borderLeftColor = "#2e7d32";
-        syncStatusEl.textContent = "Đã lưu kết quả thành công vào trang tính KetQua trên Google Sheets!";
+        syncStatusEl.textContent = "Đã gửi yêu cầu lưu kết quả lên Google Sheets!";
     } catch (err) {
         syncStatusEl.style.borderLeftColor = "#c0392b";
         syncStatusEl.textContent = "Lỗi kết nối khi gửi dữ liệu lên Google Sheets. Vui lòng thử lại.";
     }
 }
+</script>
+
+<script>
+document.querySelectorAll(".verse-card img").forEach(function(img){
+    img.addEventListener("error", function(){
+        this.style.display = "none";
+        const note = document.createElement("div");
+        note.className = "photo-credit";
+        note.textContent = "Ảnh chưa tải được. Vui lòng kiểm tra kết nối Internet.";
+        this.parentElement.appendChild(note);
+    }, {once:true});
+});
 </script>
 
 </body>
