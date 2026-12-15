@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -203,6 +204,72 @@ footer{
     color:#68736a;
     font-size:13px;
 }
+
+/* --- Hình ảnh minh họa văn học dân gian --- */
+.hero-art{
+    min-height:230px;
+    display:flex;
+    align-items:flex-end;
+    padding:22px;
+    margin:18px 0 8px;
+    border-radius:12px;
+    color:#fff;
+    background:
+      linear-gradient(0deg,rgba(25,43,29,.78),rgba(25,43,29,.05)),
+      url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85") center 55%/cover;
+    box-shadow:0 8px 22px rgba(42,64,45,.13);
+}
+.hero-art strong{font-size:clamp(18px,3vw,25px);text-shadow:0 2px 8px #1d2b20}
+.literary-gallery{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:13px;
+    margin:16px 0 20px;
+}
+.literary-card{
+    overflow:hidden;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#fff;
+    box-shadow:0 3px 12px rgba(42,64,45,.06);
+}
+.literary-card img{
+    display:block;
+    width:100%;
+    height:155px;
+    object-fit:cover;
+    transition:transform .35s ease;
+}
+.literary-card:hover img{transform:scale(1.04)}
+.literary-card .image-caption{padding:10px 12px}
+.literary-card b{display:block;color:var(--dark);margin-bottom:2px}
+.literary-card small{color:#68736a;line-height:1.5}
+.poem-image{
+    display:grid;
+    grid-template-columns: minmax(110px, 34%) 1fr;
+    gap:14px;
+    align-items:center;
+    padding:10px;
+    margin:13px 0;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#fff;
+}
+.poem-image img{
+    width:100%;
+    height:125px;
+    object-fit:cover;
+    border-radius:7px;
+}
+.poem-image p{margin:5px 0}
+.image-note{font-size:12px;color:#758077;margin-top:4px}
+@media(max-width:560px){
+    .literary-gallery{grid-template-columns:1fr 1fr;gap:8px}
+    .literary-card img{height:115px}
+    .literary-card .image-caption{padding:8px}
+    .poem-image{grid-template-columns:1fr}
+    .poem-image img{height:165px}
+}
 </style>
 </head>
 
@@ -225,6 +292,9 @@ footer{
 
 <section id="trangchu">
     <h2>CHÀO MỪNG BẠN ĐẾN VỚI WEBSITE!</h2>
+    <div class="hero-art" role="img" aria-label="Phong cảnh thiên nhiên Việt Nam gợi không gian văn học dân gian">
+        <strong>Hồn quê trong từng câu hát – Trí tuệ trong mỗi lời ăn tiếng nói</strong>
+    </div>
 
     <p>
         Ca dao và tục ngữ là những bộ phận tiêu biểu của văn học dân gian Việt Nam.
@@ -290,7 +360,7 @@ footer{
 </section>
 
 <section id="ca dao">
-    <h2>CA DAO VIỆT NAM</h2>
+    <h2>🌿 CA DAO VIỆT NAM</h2>
 
     <h3>1. Khái niệm</h3>
     <p>
@@ -299,7 +369,28 @@ footer{
         tình cảm, tâm tư và những suy nghĩ của nhân dân.
     </p>
 
-    <h3>2. Một số câu ca dao tiêu biểu</h3>
+    <h3>2. Không gian hình ảnh trong ca dao</h3>
+
+    <div class="literary-gallery" aria-label="Hình ảnh gợi cảm hứng ca dao">
+      <article class="literary-card">
+        <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=700&q=80" alt="Lá cây xanh mướt, gợi hình ảnh thiên nhiên trong ca dao" loading="lazy">
+        <div class="image-caption"><b>Thiên nhiên và quê hương</b><small>Hình ảnh gần gũi, mộc mạc thường đi vào lời ca dân gian.</small></div>
+      </article>
+      <article class="literary-card">
+        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=80" alt="Hoa sen và hoa đồng nội" loading="lazy">
+        <div class="image-caption"><b>Vẻ đẹp thanh cao</b><small>Gợi liên tưởng đến hình tượng hoa sen trong câu ca dao.</small></div>
+      </article>
+      <article class="literary-card">
+        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=700&q=80" alt="Gia đình quây quần bên nhau" loading="lazy">
+        <div class="image-caption"><b>Tình cảm gia đình</b><small>Tình cha mẹ, lòng hiếu thảo và sự gắn bó thân thương.</small></div>
+      </article>
+      <article class="literary-card">
+        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=80" alt="Dòng nước và mặt biển yên bình" loading="lazy">
+        <div class="image-caption"><b>Tình người – nghĩa đồng bào</b><small>Gợi sự sẻ chia, yêu thương và đoàn kết trong ca dao.</small></div>
+      </article>
+    </div>
+
+    <h3>3. Một số câu ca dao tiêu biểu</h3>
 
     <div class="callout">
         <b>Công cha như núi Thái Sơn</b><br>
@@ -313,6 +404,15 @@ footer{
         <b>Nhiễu điều phủ lấy giá gương</b><br>
         Người trong một nước phải thương nhau cùng.
         <p><i>Ý nghĩa:</i> Khuyên con người biết đoàn kết, yêu thương và giúp đỡ đồng bào.</p>
+    </div>
+
+    <div class="poem-image">
+      <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=700&q=80" alt="Hoa và lá xanh trong thiên nhiên, minh họa hình tượng hoa sen" loading="lazy">
+      <div>
+        <b>Hình tượng hoa sen – vẻ đẹp thanh cao</b>
+        <p>Trong đầm gì đẹp bằng sen<br>Lá xanh bông trắng lại chen nhị vàng.</p>
+        <small class="image-note">Ảnh minh họa thiên nhiên; câu ca dao được giữ nguyên ở phần nội dung bên dưới.</small>
+      </div>
     </div>
 
     <div class="callout">
@@ -329,7 +429,7 @@ footer{
 </section>
 
 <section id="tucngu">
-    <h2>TỤC NGỮ VIỆT NAM</h2>
+    <h2>📜 TỤC NGỮ VIỆT NAM</h2>
 
     <h3>1. Khái niệm</h3>
     <p>
@@ -338,7 +438,28 @@ footer{
         về thiên nhiên, lao động, đời sống và cách ứng xử.
     </p>
 
-    <h3>2. Một số câu tục ngữ tiêu biểu</h3>
+    <h3>2. Những chủ đề quen thuộc trong tục ngữ</h3>
+
+    <div class="literary-gallery" aria-label="Hình ảnh minh họa các chủ đề tục ngữ">
+      <article class="literary-card">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=80" alt="Cánh đồng nông nghiệp" loading="lazy">
+        <div class="image-caption"><b>Kinh nghiệm lao động</b><small>Quan sát thiên nhiên, mùa vụ và sản xuất.</small></div>
+      </article>
+      <article class="literary-card">
+        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=80" alt="Ánh nắng bình minh trên phong cảnh" loading="lazy">
+        <div class="image-caption"><b>Kinh nghiệm thiên nhiên</b><small>Đúc kết từ những hiện tượng quen thuộc quanh ta.</small></div>
+      </article>
+      <article class="literary-card">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=80" alt="Nhóm bạn cùng nhau vui vẻ" loading="lazy">
+        <div class="image-caption"><b>Đoàn kết, sẻ chia</b><small>Những lời khuyên về cách sống và cách ứng xử.</small></div>
+      </article>
+      <article class="literary-card">
+        <img src="https://images.unsplash.com/photo-1506784983877-45594affa4c1?auto=format&fit=crop&w=700&q=80" alt="Con đường hướng về phía chân trời" loading="lazy">
+        <div class="image-caption"><b>Ý chí và nghị lực</b><small>Bài học về sự kiên trì, quyết tâm trong cuộc sống.</small></div>
+      </article>
+    </div>
+
+    <h3>3. Một số câu tục ngữ tiêu biểu</h3>
 
     <div class="callout">
         <b>Có công mài sắt, có ngày nên kim.</b>
